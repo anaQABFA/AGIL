@@ -1,0 +1,50 @@
+package com.co.finandina.tasks;
+
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
+
+import com.co.finandina.enums.DatosInicioSesion;
+import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
+import com.co.finandina.userinterfaces.PaginaInicioSesion;
+import com.co.finandina.userinterfaces.PaginaPrincipal;
+import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.Tasks;
+import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.actions.SelectFromOptions;
+import net.serenitybdd.screenplay.waits.WaitUntil;
+
+public class RealizarRadicacionBasica implements Task {
+
+  @Override
+  public <T extends Actor> void performAs(T actor) {
+    //Ir a crear nueva solicitud de credito
+    actor.attemptsTo(CrearNuevaSolicitudDeCredito.enPagina());
+
+    //Agregar producto
+
+    //agregar solicitante(Cliente-Vehiculo)
+
+    //Ir a bandeja de entrada a editar solicitantes
+
+    //En bandeja de entrada editar producto
+
+    //dar siguiente y esperar que se procesen las actividades
+
+    //ir a administracion y editar solicitantes
+
+    //En administracion editar Producto
+
+    //Dar sigueinte y esperar que se procesen las actividades
+
+    //llenar observacion y dar sigueinte
+
+    //cargar archivo y llenar observacion en el submenu de documentos
+
+    //Validar fin del proceso
+  }
+
+  public static RealizarRadicacionBasica enPagina() {
+    return Tasks.instrumented(RealizarRadicacionBasica.class);
+  }
+}

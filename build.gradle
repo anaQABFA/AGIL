@@ -1,0 +1,76 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+    id 'jacoco'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '3.2.1'
+}
+
+repositories { mavenCentral() }
+
+ext {
+    serenityVersion = '4.0.12'
+    serenityGradlePluginVersion = '4.0.12'
+    cucumberVersion = '7.11.0'
+    JunitVersion = '5.9.3'
+}
+
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'net.serenity-bdd') {
+            details.useVersion serenityVersion
+            details.because "Alinear TODAS las libs de Serenity a la misma versión"
+        }
+    }
+}
+
+
+dependencies {
+
+    implementation "org.junit.jupiter:junit-jupiter-engine:$rootProject.ext.JunitVersion"
+
+    implementation "io.cucumber:cucumber-junit-platform-engine:$rootProject.ext.cucumberVersion"
+    implementation "io.cucumber:cucumber-java:$rootProject.ext.cucumberVersion"
+
+    //Serenity
+    implementation "net.serenity-bdd:serenity-core:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-junit:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-cucumber:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-screenplay:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-rest-assured:$rootProject.ext.serenityVersion"
+    implementation "net.serenity-bdd:serenity-screenplay-rest:$rootProject.ext.serenityVersion"
+    implementation 'org.apache.logging.log4j:log4j-core:2.22.0'
+
+
+    implementation "io.github.bonigarcia:webdrivermanager:5.9.2"
+    implementation 'org.apache.commons:commons-csv:1.10.0'
+
+    implementation 'junit:junit:4.13.2'
+    implementation 'org.assertj:assertj-core:3.23.1'
+    implementation 'org.slf4j:slf4j-simple:2.0.3'
+    implementation 'net.sf.jt400:jt400:11.0'
+    implementation 'org.jvnet.com4j:com4j:20110320'
+    implementation group: 'net.sf.jt400', name: 'jt400', version: '9.7'
+
+
+    //leer archivos excel
+    implementation 'org.apache.poi:poi-ooxml:5.2.3'
+    implementation 'org.apache.poi:poi-ooxml-full:5.2.3'
+
+
+}
+
+tasks.withType(JavaCompile) { options.encoding = "UTF-8" }
+tasks.withType(Test) {
+    useJUnit()
+    systemProperties = System.properties as Map<String, ?>
+    testLogging { showStandardStreams = true }
+}
+
+tasks.named('test') {
+    finalizedBy 'aggregate'
+}
+tasks.named('aggregate') {
+    mustRunAfter 'test'
+}
