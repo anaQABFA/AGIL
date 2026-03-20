@@ -4,11 +4,14 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
 import com.co.finandina.userinterfaces.PaginaPrincipal;
+import com.co.finandina.utils.Espera;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.waits.WaitUntil;
+import org.openqa.selenium.interactions.Pause;
+
 
 public class CrearNuevaSolicitudDeCredito implements Task {
 
@@ -37,17 +40,43 @@ public class CrearNuevaSolicitudDeCredito implements Task {
       );
     }
 
-    //Seleccionar No para soporte digital y crear solicitud de credito
-    actor.attemptsTo(WaitUntil.the(PaginaPrincipal.ENCABEZADO_DOCUMENTOS_NUEVO_CASO, isVisible())
-        .forNoMoreThan(30).seconds());
-    actor.attemptsTo(Click.on(PaginaPrincipal.RADIOBUTTON_NO_SOLICITU_CREDITO));
-    actor.attemptsTo(Click.on(PaginaPrincipal.BUTTON_CREAR_SOLICITU_CREDITO));
-
-    actor.attemptsTo(WaitUntil.the(PaginaNuevoCasoSolicitudCredito.ENCABEZADO_INFORMACION_BASICA, isVisible())
-        .forNoMoreThan(30).seconds());
+    //Validar si aparece validacion de documento digital y esperar aparesca encabezado informacion basica
+    gestionarPantallaOpcionalDocumentos(actor);
   }
 
+  private <T extends Actor> void gestionarPantallaOpcionalDocumentos(T actor) {
+    int segundosMaximos = 30;
 
+    for (int i = 0; i < segundosMaximos; i++) {
+      boolean modalDocumentosVisible =
+          PaginaPrincipal.ENCABEZADO_DOCUMENTOS_NUEVO_CASO.resolveFor(actor).isPresent()
+              && PaginaPrincipal.ENCABEZADO_DOCUMENTOS_NUEVO_CASO.resolveFor(actor).isVisible();
+
+      boolean informacionBasicaVisible =
+          PaginaNuevoCasoSolicitudCredito.ENCABEZADO_INFORMACION_BASICA.resolveFor(actor).isPresent()
+              && PaginaNuevoCasoSolicitudCredito.ENCABEZADO_INFORMACION_BASICA.resolveFor(actor).isVisible();
+
+      if (modalDocumentosVisible) {
+        actor.attemptsTo(
+            Click.on(PaginaPrincipal.RADIOBUTTON_NO_SOLICITU_CREDITO),
+            Click.on(PaginaPrincipal.BUTTON_CREAR_SOLICITU_CREDITO),
+            WaitUntil.the(PaginaNuevoCasoSolicitudCredito.ENCABEZADO_INFORMACION_BASICA, isVisible())
+                .forNoMoreThan(30).seconds()
+        );
+        return;
+      }
+
+      if (informacionBasicaVisible) {
+        return;
+      }
+
+      Espera.unSegundo();
+    }
+
+    throw new IllegalStateException(
+        "No apareció ni el encabezado de documentos ni el encabezado de información básica."
+    );
+  }
 
 
   public static CrearNuevaSolicitudDeCredito enPagina() {

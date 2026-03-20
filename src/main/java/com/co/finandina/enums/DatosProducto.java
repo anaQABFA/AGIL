@@ -1,0 +1,52 @@
+package com.co.finandina.enums;
+
+import com.co.finandina.utils.LeerDatosExcel;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
+public enum DatosProducto {
+
+  PRODUCTO("producto"),
+  SUBPRODUCTO("subproducto"),
+  EVENTO("evento");
+
+  private final String clave;
+  private static final Map<DatosProducto, String> VALORES;
+
+  static {
+    // Nombre de la hoja = nombre del enum
+    String nombreHoja = DatosProducto.class.getSimpleName();
+
+    // Leemos la hoja del Excel y obtenemos <variable, valor>
+    Map<String, String> datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
+
+    Map<DatosProducto, String> temporal =
+        new EnumMap<>(DatosProducto.class);
+
+    for (DatosProducto dato : values()) {
+      String valor = datosCrudos.get(dato.clave);
+      if (valor == null) {
+        throw new IllegalStateException(
+            "No se encontró valor para la clave '" + dato.clave +
+                "' en la hoja '" + nombreHoja + "' del archivo Excel"
+        );
+      }
+      temporal.put(dato, valor);
+    }
+
+    VALORES = Collections.unmodifiableMap(temporal);
+  }
+
+  DatosProducto(String clave) {
+    this.clave = clave;
+  }
+
+  public String getClave() {
+    return clave;
+  }
+
+  public String valor() {
+    return VALORES.get(this);
+  }
+}
