@@ -4,6 +4,7 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 
 import com.co.finandina.enums.DatosInicioSesion;
 import com.co.finandina.interactions.AgregarProducto;
+import com.co.finandina.interactions.AgregarSolicitante;
 import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
 import com.co.finandina.userinterfaces.PaginaInicioSesion;
 import com.co.finandina.userinterfaces.PaginaPrincipal;
@@ -24,8 +25,9 @@ public class RealizarRadicacionBasica implements Task {
 
     //Agregar producto
     actor.attemptsTo(AgregarProducto.enPagina());
-    //agregar solicitante(Cliente-Vehiculo)
 
+    //agregar solicitante(Cliente-Vehiculo)
+    actor.attemptsTo(AgregarSolicitante.enPagina());
     //Ir a bandeja de entrada a editar solicitantes
 
     //En bandeja de entrada editar producto

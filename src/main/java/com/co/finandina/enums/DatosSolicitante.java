@@ -1,0 +1,58 @@
+package com.co.finandina.enums;
+
+import com.co.finandina.utils.LeerDatosExcel;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
+public enum DatosSolicitante {
+
+  TIPO_DOCUMENTO("tipoDocumento"),
+  NUMERO_DOCUMENTO("numeroDocumento"),
+  PRIMER_APELLIDO("primerApellido"),
+  ACTIVIDAD_ECONOMICA("actividadEconomica"),
+  TELEFONO("telefono"),
+  CORREO_ELECTRONICO("correoElectronico"),
+  INGRESOS_BASICOS("ingresosBasicos"),
+  FECHA_NACIMIENTO("fechaNacimiento"),
+  FECHA_EXPEDICION("fechaExpedicion");
+
+  private final String clave;
+  private static final Map<DatosSolicitante, String> VALORES;
+
+  static {
+    // Nombre de la hoja = nombre del enum
+    String nombreHoja = DatosSolicitante.class.getSimpleName();
+
+    // Leemos la hoja del Excel y obtenemos <variable, valor>
+    Map<String, String> datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
+
+    Map<DatosSolicitante, String> temporal =
+        new EnumMap<>(DatosSolicitante.class);
+
+    for (DatosSolicitante dato : values()) {
+      String valor = datosCrudos.get(dato.clave);
+      if (valor == null) {
+        throw new IllegalStateException(
+            "No se encontró valor para la clave '" + dato.clave +
+                "' en la hoja '" + nombreHoja + "' del archivo Excel"
+        );
+      }
+      temporal.put(dato, valor);
+    }
+
+    VALORES = Collections.unmodifiableMap(temporal);
+  }
+
+  DatosSolicitante(String clave) {
+    this.clave = clave;
+  }
+
+  public String getClave() {
+    return clave;
+  }
+
+  public String valor() {
+    return VALORES.get(this);
+  }
+}
