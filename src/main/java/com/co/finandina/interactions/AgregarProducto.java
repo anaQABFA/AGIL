@@ -1,5 +1,6 @@
 package com.co.finandina.interactions;
 
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClickable;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 import com.co.finandina.enums.DatosProducto;
@@ -46,6 +47,8 @@ public class AgregarProducto implements Task {
     //Seleccionamos producto
     actor.attemptsTo(
         Click.on(Menu_Producto.SELECT_PRODUCTO),
+        WaitUntil.the(Menu_Producto.OPCION_PRODUCTO_CREDITO_VEHICULO, isClickable())
+            .forNoMoreThan(30).seconds(),
         Click.on(Menu_Producto.OPCION_PRODUCTO_CREDITO_VEHICULO)
     );
     //Funcion para seleccionar subproducto

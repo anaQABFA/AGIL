@@ -4,12 +4,14 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClic
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 import com.co.finandina.enums.DatosSolicitante;
+import com.co.finandina.enums.VariablesDeSesion;
 import com.co.finandina.exceptions.SolicitanteNoDisponibleException;
 import com.co.finandina.userinterfaces.Menu_Producto;
 import com.co.finandina.userinterfaces.Menu_Solicitante;
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import net.serenitybdd.core.Serenity;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
@@ -162,6 +164,21 @@ public class AgregarSolicitante implements Task {
           e
       );
     }
+
+    //Click en boton siguiente
+    actor.attemptsTo(
+        Click.on(PaginaNuevoCasoSolicitudCredito.BTN_SIGUIENTE)
+    );
+    //Esperar aparesca encabezado informacion general
+    actor.attemptsTo(
+        WaitUntil.the(PaginaNuevoCasoSolicitudCredito.ENCABEZADO_MENU_INFORMACION_GENERAL, isVisible())
+            .forNoMoreThan(30).seconds()
+    );
+
+    //Guardar numero de la solicitud
+    String numeroSolicitud = PaginaNuevoCasoSolicitudCredito.TXT_NUMERO_SOLICITUD.resolveFor(actor).getText();
+    Serenity.setSessionVariable(numeroSolicitud).to(VariablesDeSesion.NUMERO_SOLICITUD.getTexto());
+
   }
 
   public static AgregarSolicitante enPagina() {

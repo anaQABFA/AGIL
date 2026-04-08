@@ -28,7 +28,9 @@ public class RealizarRadicacionBasica implements Task {
 
     //agregar solicitante(Cliente-Vehiculo)
     actor.attemptsTo(AgregarSolicitante.enPagina());
+
     //Ir a bandeja de entrada a editar solicitantes
+
 
     //En bandeja de entrada editar producto
 
