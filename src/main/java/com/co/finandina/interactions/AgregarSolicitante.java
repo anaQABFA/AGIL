@@ -9,6 +9,7 @@ import com.co.finandina.exceptions.SolicitanteNoDisponibleException;
 import com.co.finandina.userinterfaces.Menu_Producto;
 import com.co.finandina.userinterfaces.Menu_Solicitante;
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
+import com.co.finandina.utils.Espera;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import net.serenitybdd.core.Serenity;
@@ -112,6 +113,7 @@ public class AgregarSolicitante implements Task {
       String fechaNacimiento,
       String fechaExpedicion
   ) {
+    Espera.unSegundo();
     actor.attemptsTo(
         WaitUntil.the(Menu_Solicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO, isClickable())
             .forNoMoreThan(30).seconds(),
@@ -177,7 +179,7 @@ public class AgregarSolicitante implements Task {
 
     //Guardar numero de la solicitud
     String numeroSolicitud = PaginaNuevoCasoSolicitudCredito.TXT_NUMERO_SOLICITUD.resolveFor(actor).getText();
-    Serenity.setSessionVariable(numeroSolicitud).to(VariablesDeSesion.NUMERO_SOLICITUD.getTexto());
+    Serenity.setSessionVariable(VariablesDeSesion.NUMERO_SOLICITUD.getTexto()).to(numeroSolicitud);
 
   }
 
