@@ -24,7 +24,17 @@ public enum DatosSolicitante {
   CIUDAD_RECIDENCIA("ciudadResidencia"),
   FECHA_ANTIGUEDAD_DOMICILIO("fechaAntiguedadDomicilio"),
   TIPO_VIVIENDA("tipoVivienda"),
-  VEREDA("vereda");
+  VEREDA("vereda"),
+  TIPO_CONTRATO("tipoContrato"),
+  FECHA_INICIO_ACTIVIDAD("fechaInicioActividad"),
+  FECHA_INGRESO_TRABAJO_ACTUAL("fechaIngresoTrabajoActual"),
+  TIPO_PROFESION("tipoProfesion"),
+  TIPO_OCUPACION("tipoOcupacion"),
+  TIPO_CIIU("tipoCiiu"),
+  TIPO_SECTOR_ECONOMICO("tipoSectorEconomico"),
+  TOTAL_ACTIVOS("totalActivos"),
+  GASTO_PERSONAL("gastoPersonal"),
+  TOTAL_PASIVOS("totalPasivos");
 
   private final String clave;
   private static final Map<DatosSolicitante, String> VALORES;

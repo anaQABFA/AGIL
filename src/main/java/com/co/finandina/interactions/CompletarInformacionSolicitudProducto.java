@@ -55,7 +55,11 @@ public class CompletarInformacionSolicitudProducto implements Task {
     );
 
     //LLenar actividad economica
-    
+    actor.attemptsTo(
+        CompletarActividadEconomicaSolicitante.enPagina()
+    );
+
+    //Llenar actividad financiera
 
 
 

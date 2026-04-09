@@ -82,5 +82,46 @@ public class MenuEditarSolicitante {
   public static final Target ENCABEZADO_CATEGORIA_ACTIVIDAD_ECONOMICA_EDITAR_SOLICITANTE = Target.the(
           "Encabezado categoria actividad economica")
       .locatedBy("//a[@title = 'Actividad Económica']");
-
+  public static final Target SELECTOR_TIPO_CONTRATO = Target.the(
+          "Selector de tipo contrato ")
+      .locatedBy("//input[@id= 'combo-0fe7cec9-684b-497d-bbcc-bcadf3ada2c8']");
+  public static final Target OPCION_INDEFINIDO_TIPO_CONTRATO = Target.the(
+          "Opcion Indefinido de tipo contrato ")
+      .locatedBy("//li[@id= 'opt-2']");
+  public static final Target TXT_FECHA_INICIO_ACTIVIDAD = Target.the(
+          "Caja de texto donde se ingresa la fecha de inicio de la actividad")
+      .locatedBy("//input[@aria-labelledby= 'label-821c1310-a0bd-462e-a9b5-bd648864148c']");
+  public static final Target TXT_FECHA_INGRESO_TRABAJO_ACTUAL = Target.the(
+          "Caja de texto donde se ingresa la fecha de ingreso al trabajo actual")
+      .locatedBy("//input[@aria-labelledby= 'label-8b2dcbf3-6bdc-4263-ba7b-9ebae96fa6e8']");
+  public static final Target TXT_TIPO_PROFESION = Target.the(
+          "Caja de texto donde se ingresa el tipo de profesion")
+      .locatedBy("//div[@data-render-xpath = 'ActividadEconomica.TipoProfesion']//input[@type = 'text']");
+  public static final Target TXT_TIPO_OCUPACION = Target.the(
+          "Caja de texto donde se ingresa el tipo de ocupacion")
+      .locatedBy("//div[@data-render-xpath = 'ActividadEconomica.TipoOcupacion']//input[@type = 'text']");
+  public static final Target SELECTOR_TIPO_CIIU = Target.the(
+          "Selector tipo CIIU")
+      .locatedBy("//input[@id= 'combo-ba6a1c0c-e204-4c78-8ff3-23f696836171']");
+  public static final Target OPCION_ASALARIADOS_TIPO_CIIU = Target.the(
+          "Opcion de Asalariados: Personas naturales y sucesiones ilíquidas, cuyos ingresos provengan de la relación labo para tipo CIIU")
+      .locatedBy("//li[@id= 'opt-51']");
+  public static final Target SELECTOR_TIPO_SECTOR_ECONOMICO = Target.the(
+          "Selector sector economico")
+      .locatedBy("//input[@id= 'combo-07d54932-4be8-4240-b70b-8af797975937']");
+  public static final Target OPCION_FINANCIERO_TIPO_SECTOR_ECONOMICO = Target.the(
+          "Opcion de Financiero para tipo CIIU")
+      .locatedBy("//li[@id= 'opt-7']");
+  public static final Target ENCABEZADO_CATEGORIA_INFORMACION_FINANCIERA_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria informacion financiera")
+      .locatedBy("//a[@title = 'Información Financiera']");
+  public static final Target TXT_TOTAL_ACTIVOS = Target.the(
+          "Caja de texto donde se ingresa el total de activos")
+      .locatedBy("//input[@aria-labelledby= 'label-f3e4b83f-6663-41d0-9518-da6a164da0f8']");
+  public static final Target TXT_GASTO_PERSONAL = Target.the(
+          "Caja de texto donde se ingresa el gasto personal")
+      .locatedBy("//input[@aria-labelledby= 'label-6683058d-6d55-4792-8669-e9f5c78e005b']");
+  public static final Target TXT_TOTAL_PASIVOS = Target.the(
+          "Caja de texto donde se ingresa el total de pasivos")
+      .locatedBy("//input[@aria-labelledby= 'label-906569a8-f674-407c-a330-cf482aaca170']");
 }
