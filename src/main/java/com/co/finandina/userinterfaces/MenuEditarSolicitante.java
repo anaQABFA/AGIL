@@ -94,6 +94,15 @@ public class MenuEditarSolicitante {
   public static final Target TXT_FECHA_INGRESO_TRABAJO_ACTUAL = Target.the(
           "Caja de texto donde se ingresa la fecha de ingreso al trabajo actual")
       .locatedBy("//input[@aria-labelledby= 'label-8b2dcbf3-6bdc-4263-ba7b-9ebae96fa6e8']");
+  public static final Target TXT_FECHA_INGRESO_TRABAJO_ANTERIOR = Target.the(
+          "Caja de texto donde se ingresa la fecha de ingreso al trabajo anterior")
+      .locatedBy("label-6251266f-e9a3-4d4a-bef2-3f2f74f01505']");
+  public static final Target TXT_FECHA_FINALIZACION_TRABAJO_ANTERIOR = Target.the(
+          "Caja de texto donde se ingresa la fecha de finalizacion al trabajo anterior")
+      .locatedBy("//input[@aria-labelledby= 'label-ec92f486-dec0-40de-acf6-6caeb94726c8");
+  public static final Target TXT_EMPLEADOR_ANTERIOR = Target.the(
+          "Caja de texto donde se ingresa la el empleador anterior")
+      .locatedBy("//input[@aria-labelledby= 'label-28a68c72-bc8b-467c-a91f-84780d4b801d']");
   public static final Target TXT_TIPO_PROFESION = Target.the(
           "Caja de texto donde se ingresa el tipo de profesion")
       .locatedBy("//div[@data-render-xpath = 'ActividadEconomica.TipoProfesion']//input[@type = 'text']");
@@ -124,4 +133,23 @@ public class MenuEditarSolicitante {
   public static final Target TXT_TOTAL_PASIVOS = Target.the(
           "Caja de texto donde se ingresa el total de pasivos")
       .locatedBy("//input[@aria-labelledby= 'label-906569a8-f674-407c-a330-cf482aaca170']");
+  public static final Target ENCABEZADO_CATEGORIA_INFORMACION_ADICIONAL_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria informacion adicional")
+      .locatedBy("//a[@title = 'Información Adicional']");
+
+  public static final Target RADIBUTTON_NO_PREGUNTA_B = Target.the(
+          "Radiobuton No para responder la pregunta de informacion adicional B")
+      .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bFamRepreDerInterna']//label[normalize-space()='No']");
+  public static final Target RADIBUTTON_NO_PREGUNTA_C = Target.the(
+          "Radiobuton No para responder la pregunta de informacion adicional C")
+      .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bFuncionarioPublico']//label[normalize-space()='No']");
+  public static final Target RADIBUTTON_NO_PREGUNTA_RESIDENTE_EE = Target.the(
+          "Radiobuton No para responder la pregunta de informacion adicional residente en EE.UU")
+      .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bCiudadResidenEE']//label[normalize-space()='No']");
+  public static final Target RADIBUTTON_NO_PREGUNTA_RESIDENTE_PAIS_DIFERENTE = Target.the(
+          "Radiobuton No para responder la pregunta de informacion adicional residente en pais diferente")
+      .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bResFiscalPaisDiferen']//label[normalize-space()='No']");
+  public static final Target BTN_GUARDAR = Target.the(
+          "Boton guardar")
+      .locatedBy("//span[contains(text(), 'Guardar')]");
 }

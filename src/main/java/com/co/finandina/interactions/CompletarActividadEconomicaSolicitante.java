@@ -21,6 +21,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     String tipoContrato = DatosSolicitante.TIPO_CONTRATO.valor().trim();
     String fechaInicioActividad = DatosSolicitante.FECHA_INICIO_ACTIVIDAD.valor().trim();
     String fechaIngresoTrabajoActual = DatosSolicitante.FECHA_INGRESO_TRABAJO_ACTUAL.valor().trim();
+    String fechaIngresoTrabajoAnterior = DatosSolicitante.FECHA_INGRESO_TRABAJO_ANTERIOR.valor().trim();
+    String fechafinalizacionTrabajonterior = DatosSolicitante.FECHA_FINALIZACION_TRABAJO_ANTERIOR.valor().trim();
+    String empleadorAnterior = DatosSolicitante.EMPLEADOR_ANTERIOR.valor().trim();
     String tipoProfesion = DatosSolicitante.TIPO_PROFESION.valor().trim();
     String tipoOcupacion = DatosSolicitante.TIPO_OCUPACION.valor().trim();
     String tipoCiiu = DatosSolicitante.TIPO_CIIU.valor().trim();
@@ -34,6 +37,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     ingresarTipoOcupacion(actor, tipoOcupacion);
     seleccionarTipoCiiu(actor, tipoCiiu);
     seleccionarTipoSectorEconomico(actor, tipoSectorEconomico);
+//    ingresarFechaIngresoTrabajoAnterior(actor, fechaIngresoTrabajoAnterior);
+//    ingresarFechaFinalizacionTrabajoAnterior(actor, fechafinalizacionTrabajonterior);
+//    ingresarEmpleadorAnterior(actor, empleadorAnterior);
   }
 
   private <T extends Actor> void irACategoriaActividadEconomica(T actor) {
@@ -92,6 +98,30 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     );
   }
 
+  private <T extends Actor> void ingresarFechaIngresoTrabajoAnterior(T actor, String fechaIngresoTrabajoAnterior) {
+    Espera.unSegundo();
+    actor.attemptsTo(
+        WaitUntil.the(MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ANTERIOR, isClickable())
+            .forNoMoreThan(30).seconds(),
+        Enter.theValue(fechaIngresoTrabajoAnterior)
+            .into(MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ANTERIOR),
+        Enter.keyValues(Keys.TAB)
+            .into(MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ANTERIOR)
+    );
+  }
+
+  private <T extends Actor> void ingresarFechaFinalizacionTrabajoAnterior(T actor, String fechaFinalizacionTrabajoAnterior) {
+    Espera.unSegundo();
+    actor.attemptsTo(
+        WaitUntil.the(MenuEditarSolicitante.TXT_FECHA_FINALIZACION_TRABAJO_ANTERIOR, isClickable())
+            .forNoMoreThan(30).seconds(),
+        Enter.theValue(fechaFinalizacionTrabajoAnterior)
+            .into(MenuEditarSolicitante.TXT_FECHA_FINALIZACION_TRABAJO_ANTERIOR),
+        Enter.keyValues(Keys.TAB)
+            .into(MenuEditarSolicitante.TXT_FECHA_FINALIZACION_TRABAJO_ANTERIOR)
+    );
+  }
+
   private <T extends Actor> void ingresarTipoProfesion(T actor, String tipoProfesion) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.TXT_TIPO_PROFESION, isClickable())
@@ -103,6 +133,20 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     actor.attemptsTo(
         Enter.keyValues(Keys.ENTER)
             .into(MenuEditarSolicitante.TXT_TIPO_PROFESION)
+    );
+  }
+
+  private <T extends Actor> void ingresarEmpleadorAnterior(T actor, String empleadorAnterior) {
+    actor.attemptsTo(
+        WaitUntil.the(MenuEditarSolicitante.TXT_EMPLEADOR_ANTERIOR, isClickable())
+            .forNoMoreThan(30).seconds(),
+        Enter.theValue(empleadorAnterior)
+            .into(MenuEditarSolicitante.TXT_EMPLEADOR_ANTERIOR)
+    );
+    Espera.unSegundo();
+    actor.attemptsTo(
+        Enter.keyValues(Keys.ENTER)
+            .into(MenuEditarSolicitante.TXT_EMPLEADOR_ANTERIOR)
     );
   }
 
