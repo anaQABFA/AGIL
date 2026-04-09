@@ -1,0 +1,86 @@
+package com.co.finandina.userinterfaces;
+
+import net.serenitybdd.screenplay.targets.Target;
+
+public class MenuEditarSolicitante {
+
+  public static final Target ENCABEZADO_EDITAR_SOLICITANTES = Target.the(
+          "Encabezado que indica que se abrio el menu para editar solicitante")
+      .locatedBy("//span[contains(text(), 'Editar Solicitantes')]");
+  public static final Target BTN_MAXIMIZAR_MENU_EDITAR_SOLICITANTE = Target.the(
+          "Boton para maximizar el menu para editar Solicitante")
+      .locatedBy("//*[contains(@class, 'titlebar-maximize')]");
+  public static final Target ENCABEZADO_CATEGORIA_INFORMACION_BASICA_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria informacion basica")
+      .locatedBy("//a[@title = 'Información Básica']");
+  public static final Target RADIBUTTON_NO_SEGUNDO_NOMBRE = Target.the(
+          "Radiobuton No para seleccionar si tiene segundo nombre")
+      .locatedBy("//div[@data-render-xpath = 'PersonaNatural.bTieneSegundoNombre']//label[normalize-space()='No']");
+  public static final Target RADIBUTTON_NO_SEGUNDO_APELLIDO = Target.the(
+          "Radiobuton No para seleccionar si tiene segundo apellido")
+      .locatedBy("//div[@data-render-xpath = 'PersonaNatural.bTieneSegundoApellido']//label[normalize-space()='No']");
+  public static final Target SELECTOR_ESTADO_CIVIL = Target.the(
+          "Selector estado civil")
+      .locatedBy("//input[@id = 'combo-347489c9-c622-484f-ad10-4567d714f8ef']");
+  public static final Target OPCION_SOLTERO_ESTADO_CIVIL = Target.the(
+          "Opcion soltero estado civil")
+      .locatedBy("//li[@id = 'opt-1']");
+  public static final Target SELECTOR_DEPARTAMENTO_NACIMIENTO = Target.the(
+          "Selector departamento de nacimiento")
+      .locatedBy("//input[@id = 'combo-dc72828b-2353-4fd8-b794-bb3547d4c0e6']");
+  public static final Target OPCION_CUNDINAMARCA_DEPARTAMENTO = Target.the(
+          "Opcion cundinamarca departamento nacimiento")
+      .locatedBy("//li[@id = 'opt-14']");
+  public static final Target SELECTOR_CIUDAD_NACIMIENTO = Target.the(
+          "Selector ciudad de nacimiento")
+      .locatedBy("//input[@id = 'combo-073e3164-6614-43d9-a739-beb12355e8af']");
+  public static final Target OPCION_CHIA_CIUDAD = Target.the(
+          "Opcion chia como ciudad")
+      .locatedBy("//li[@id = 'opt-101']");
+  public static final Target SELECTOR_CIUDAD_EXPEDICION_DOCUMENTO = Target.the(
+          "Selector ciudad de expedicion del documento")
+      .locatedBy("//input[@id = 'combo-2d606984-4c14-4abc-884d-f556cd371943']");
+  public static final Target SELECTOR_DEPARTAMENTO_RESIDENCIA = Target.the(
+          "Selector departamento de residencia")
+      .locatedBy("//input[@id = 'combo-197695d5-e287-49be-a125-1b7ba58272be']");
+  public static final Target SELECTOR_CIUDAD_RESIDENCIA = Target.the(
+          "Selector ciudad de residencia")
+      .locatedBy("//input[@id = 'combo-d0770e0c-22f5-454c-a44d-d920e24ba4e3']");
+  public static final Target TXT_FECHA_ANTIGUEDAD_DOMICILIO = Target.the(
+          "Campo de texto donde se introduce la fecha de antiguedad del domicilio")
+      .locatedBy("//input[@aria-labelledby = 'label-b9f39823-f9b5-4bd0-9c90-503d6176bd9d']");
+  public static final Target SELECTOR_TIPO_VIVIENDA = Target.the(
+          "Selector tipo de vivienda")
+      .locatedBy("//input[@id= 'combo-cd1d6e53-07ab-4518-a87e-75d5898b2e2b']");
+  public static final Target OPCION_PROPIO_SIN_HIPOTECA_TIPO_VIVIENDA = Target.the(
+          "Opcion propio sin hipoteca tipo de vivienda")
+      .locatedBy("//li[@id= 'opt-1']");
+  public static final Target BTN_CREAR_DIRECCIONES = Target.the(
+          "Boton de crear direcciones")
+      .locatedBy("//input[contains(@value, 'Crear Direcciones')]");
+  public static final Target ENCABEZADO_CREAR_DIRECCIONES = Target.the(
+          "Encabezado Menus Crear Direcciones")
+      .locatedBy("//span[contains(text(), 'Crear Direcciones')]");
+  public static final Target BTN_DIRECCION_RURAL = Target.the(
+          "Boton para crear la direccion rural")
+      .locatedBy("//input[@title = 'Rural']");
+  public static final Target SELECTOR_VEREDA = Target.the(
+          "Selector vereda")
+      .locatedBy("//input[@id= 'combo-d3023382-cef2-4da3-86ff-fa56da5e5721']");
+  public static final Target OPCION_CERCA_DE_PIEDRA_VEREDA = Target.the(
+          "Opcion CERCA DE PIEDRA para el selector vereda")
+      .locatedBy("//LI[@id= 'opt-4823']");
+  public static final Target BTN_CREAR_DIRECCION_RESIDENCIAL = Target.the(
+          "Boton crear direccion residencial")
+      .locatedBy("//input[@title = 'Crear Dirección Residencia']");
+  public static final Target BTN_CREAR_DIRECCION_OFICINA = Target.the(
+          "Boton crear direccion oficina")
+      .locatedBy("//input[@title = 'Crear Dirección Oficina']");
+  public static final Target BTN_GUARDAR_DIRECCIONES = Target.the(
+          "Boton guardar direcciones")
+      .locatedBy("//div[@class='ui-dialog ui-widget ui-widget-content ui-corner-all ui-front ui-dialog-buttons ui-draggable']//span[contains(text(), 'Guardar')]");
+  public static final Target ENCABEZADO_CATEGORIA_ACTIVIDAD_ECONOMICA_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria actividad economica")
+      .locatedBy("//a[@title = 'Actividad Económica']");
+
+}

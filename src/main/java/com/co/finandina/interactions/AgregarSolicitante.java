@@ -6,8 +6,7 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 import com.co.finandina.enums.DatosSolicitante;
 import com.co.finandina.enums.VariablesDeSesion;
 import com.co.finandina.exceptions.SolicitanteNoDisponibleException;
-import com.co.finandina.userinterfaces.Menu_Producto;
-import com.co.finandina.userinterfaces.Menu_Solicitante;
+import com.co.finandina.userinterfaces.MenuAgregarSolicitante;
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
 import com.co.finandina.utils.Espera;
 import java.nio.file.Path;
@@ -40,7 +39,7 @@ public class AgregarSolicitante implements Task {
     abrirMenuSolicitante(actor);
     //Seleccionar no en soporte digital
     actor.attemptsTo(
-        Click.on(Menu_Solicitante.RADIOBUTTON_NO_SOPORTE_DIGITAL_SOLICITANTE)
+        Click.on(MenuAgregarSolicitante.RADIOBUTTON_NO_SOPORTE_DIGITAL_SOLICITANTE)
     );
 
     seleccionarTipoDocumento(actor, tipoDocumento);
@@ -56,24 +55,24 @@ public class AgregarSolicitante implements Task {
 
   private <T extends Actor> void abrirMenuSolicitante(T actor) {
     actor.attemptsTo(
-        Scroll.to(Menu_Solicitante.BTN_ADICCIONAR_SOLICITANTES),
-        Click.on(Menu_Solicitante.BTN_ADICCIONAR_SOLICITANTES),
-        WaitUntil.the(Menu_Solicitante.ENCABEZADO_AGREGAR_SOLICITANTES, isVisible())
+        Scroll.to(MenuAgregarSolicitante.BTN_ADICCIONAR_SOLICITANTES),
+        Click.on(MenuAgregarSolicitante.BTN_ADICCIONAR_SOLICITANTES),
+        WaitUntil.the(MenuAgregarSolicitante.ENCABEZADO_AGREGAR_SOLICITANTES, isVisible())
             .forNoMoreThan(30).seconds(),
-        Click.on(Menu_Solicitante.BTN_MAXIMIZAR_MENU_ADICCIONAR_SOLICITANTE)
+        Click.on(MenuAgregarSolicitante.BTN_MAXIMIZAR_MENU_ADICCIONAR_SOLICITANTE)
     );
   }
 
 
   private <T extends Actor> void seleccionarTipoDocumento(T actor, String tipoDocumento) {
     actor.attemptsTo(
-        Click.on(Menu_Solicitante.SELECT_SOLICITANTE_TIPO_DOCUMENTO)
+        Click.on(MenuAgregarSolicitante.SELECT_SOLICITANTE_TIPO_DOCUMENTO)
     );
 
     switch (tipoDocumento) {
       case "Cédula de Ciudadanía":
         actor.attemptsTo(
-            Click.on(Menu_Solicitante.OPCION_SOLICITANTE_TIPO_DOCUMENTO_CC)
+            Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_TIPO_DOCUMENTO_CC)
         );
         break;
 
@@ -86,13 +85,13 @@ public class AgregarSolicitante implements Task {
 
   private <T extends Actor> void seleccionarActividadEconomica(T actor, String actividadEconomica) {
     actor.attemptsTo(
-        Click.on(Menu_Solicitante.SELECT_SOLICITANTE_ACTIVIDAD_ECONOMICA)
+        Click.on(MenuAgregarSolicitante.SELECT_SOLICITANTE_ACTIVIDAD_ECONOMICA)
     );
 
     switch (actividadEconomica) {
       case "Empleado":
         actor.attemptsTo(
-            Click.on(Menu_Solicitante.OPCION_SOLICITANTE_ACTIVIDAD_ECONOMICA_EMPLEADO)
+            Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_ACTIVIDAD_ECONOMICA_EMPLEADO)
         );
         break;
 
@@ -115,19 +114,19 @@ public class AgregarSolicitante implements Task {
   ) {
     Espera.unSegundo();
     actor.attemptsTo(
-        WaitUntil.the(Menu_Solicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO, isClickable())
+        WaitUntil.the(MenuAgregarSolicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO, isClickable())
             .forNoMoreThan(30).seconds(),
-        Enter.theValue(numeroDocumento).into(Menu_Solicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO),
-        Enter.theValue(primerApellido).into(Menu_Solicitante.TXT_SOLICITANTE_PRIMER_APELLIDO),
-        Enter.theValue(telefono).into(Menu_Solicitante.TXT_SOLICITANTE_TELEFONO),
-        Enter.theValue(correoElectronico).into(Menu_Solicitante.TXT_SOLICITANTE_CORREO_ELECTRONICO),
-        Enter.theValue(ingresosBasicos).into(Menu_Solicitante.TXT_SOLICITANTE_INGRESOS_BASICOS),
+        Enter.theValue(numeroDocumento).into(MenuAgregarSolicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO),
+        Enter.theValue(primerApellido).into(MenuAgregarSolicitante.TXT_SOLICITANTE_PRIMER_APELLIDO),
+        Enter.theValue(telefono).into(MenuAgregarSolicitante.TXT_SOLICITANTE_TELEFONO),
+        Enter.theValue(correoElectronico).into(MenuAgregarSolicitante.TXT_SOLICITANTE_CORREO_ELECTRONICO),
+        Enter.theValue(ingresosBasicos).into(MenuAgregarSolicitante.TXT_SOLICITANTE_INGRESOS_BASICOS),
 
-        Enter.theValue(fechaNacimiento).into(Menu_Solicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
-        Enter.keyValues(Keys.TAB).into(Menu_Solicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
+        Enter.theValue(fechaNacimiento).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
+        Enter.keyValues(Keys.TAB).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
 
-        Enter.theValue(fechaExpedicion).into(Menu_Solicitante.TXT_SOLICITANTE_FECHA_EXPEDICION),
-        Enter.keyValues(Keys.TAB).into(Menu_Solicitante.TXT_SOLICITANTE_FECHA_EXPEDICION)
+        Enter.theValue(fechaExpedicion).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_EXPEDICION),
+        Enter.keyValues(Keys.TAB).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_EXPEDICION)
     );
   }
 
@@ -137,26 +136,26 @@ public class AgregarSolicitante implements Task {
         .toString();
 
     actor.attemptsTo(
-        Scroll.to(Menu_Solicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO)
+        Scroll.to(MenuAgregarSolicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO)
     );
 
     actor.attemptsTo(
-        Click.on(Menu_Solicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO),
-        WaitUntil.the(Menu_Solicitante.BTN_SUBIR_SOPORTE_CONSULTA_RIESGO, isVisible())
+        Click.on(MenuAgregarSolicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO),
+        WaitUntil.the(MenuAgregarSolicitante.BTN_SUBIR_SOPORTE_CONSULTA_RIESGO, isVisible())
             .forNoMoreThan(30).seconds(),
-        Upload.theFile(Path.of(rutaArchivo)).to(Menu_Solicitante.BTN_SUBIR_SOPORTE_CONSULTA_RIESGO),
-        Click.on(Menu_Solicitante.BTN_CONFIRMAR_SUBIR_SOPORTE_CONSULTA_RIESGO)
+        Upload.theFile(Path.of(rutaArchivo)).to(MenuAgregarSolicitante.BTN_SUBIR_SOPORTE_CONSULTA_RIESGO),
+        Click.on(MenuAgregarSolicitante.BTN_CONFIRMAR_SUBIR_SOPORTE_CONSULTA_RIESGO)
     );
   }
 
   private <T extends Actor> void guardarSolicitanteYValidarBotonEditar(T actor) {
     actor.attemptsTo(
-        Click.on(Menu_Solicitante.BTN_GUARDAR_SOLICITANTE)
+        Click.on(MenuAgregarSolicitante.BTN_GUARDAR_SOLICITANTE)
     );
 
     try {
       actor.attemptsTo(
-          WaitUntil.the(Menu_Solicitante.BTN_EDITAR_SOLICITANTES, isVisible())
+          WaitUntil.the(MenuAgregarSolicitante.BTN_EDITAR_SOLICITANTES, isVisible())
               .forNoMoreThan(30).seconds()
       );
     } catch (Exception e) {

@@ -2,7 +2,7 @@ package com.co.finandina.userinterfaces;
 
 import net.serenitybdd.screenplay.targets.Target;
 
-public class Menu_Solicitante {
+public class MenuAgregarSolicitante {
 
   public static final Target BTN_ADICCIONAR_SOLICITANTES = Target.the(
           "Boton para adiccionar un Solicitante")

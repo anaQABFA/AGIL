@@ -5,7 +5,7 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 
 import com.co.finandina.enums.DatosProducto;
 import com.co.finandina.exceptions.SolicitanteNoDisponibleException;
-import com.co.finandina.userinterfaces.Menu_Producto;
+import com.co.finandina.userinterfaces.MenuAgregarProducto;
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
@@ -27,7 +27,7 @@ public class AgregarProducto implements Task {
     actor.attemptsTo(Click.on(PaginaNuevoCasoSolicitudCredito.BTN_ADICCIONAR_PRODUCTO));
 
     //Agregar producto y subProducto
-    actor.attemptsTo(WaitUntil.the(Menu_Producto.ENCABEZADO_AGREGAR_PRODUCTO, isVisible())
+    actor.attemptsTo(WaitUntil.the(MenuAgregarProducto.ENCABEZADO_AGREGAR_PRODUCTO, isVisible())
         .forNoMoreThan(30).seconds());
     switch (producto) {
       case "Crédito Vehículo":
@@ -46,10 +46,10 @@ public class AgregarProducto implements Task {
   private <T extends Actor> void agregarCreditoVehiculo(T actor, String subproducto, String evento) {
     //Seleccionamos producto
     actor.attemptsTo(
-        Click.on(Menu_Producto.SELECT_PRODUCTO),
-        WaitUntil.the(Menu_Producto.OPCION_PRODUCTO_CREDITO_VEHICULO, isClickable())
+        Click.on(MenuAgregarProducto.SELECT_PRODUCTO),
+        WaitUntil.the(MenuAgregarProducto.OPCION_PRODUCTO_CREDITO_VEHICULO, isClickable())
             .forNoMoreThan(30).seconds(),
-        Click.on(Menu_Producto.OPCION_PRODUCTO_CREDITO_VEHICULO)
+        Click.on(MenuAgregarProducto.OPCION_PRODUCTO_CREDITO_VEHICULO)
     );
     //Funcion para seleccionar subproducto
     seleccionarSubproductoCreditoVehiculo(actor, subproducto);
@@ -60,13 +60,13 @@ public class AgregarProducto implements Task {
 
   private <T extends Actor> void seleccionarSubproductoCreditoVehiculo(T actor, String subproducto) {
     actor.attemptsTo(
-        Click.on(Menu_Producto.SELECT_SUBPRODUCTO)
+        Click.on(MenuAgregarProducto.SELECT_SUBPRODUCTO)
     );
 
     switch (subproducto) {
       case "Crédito Vehículo":
         actor.attemptsTo(
-            Click.on(Menu_Producto.OPCION_SUBPRODUCTO_CREDITO_VEHICULO_CREDITO_VEHICULO)
+            Click.on(MenuAgregarProducto.OPCION_SUBPRODUCTO_CREDITO_VEHICULO_CREDITO_VEHICULO)
         );
         break;
 
@@ -79,13 +79,13 @@ public class AgregarProducto implements Task {
 
   private <T extends Actor> void seleccionarEventoCreditoVehiculo(T actor, String evento) {
     actor.attemptsTo(
-        Click.on(Menu_Producto.SELECT_CREDITO_VEHICULO_EVENTO)
+        Click.on(MenuAgregarProducto.SELECT_CREDITO_VEHICULO_EVENTO)
     );
 
     switch (evento) {
       case "Ninguno":
         actor.attemptsTo(
-            Click.on(Menu_Producto.OPCION_CREDITO_VEHICULO_EVENTO_NINGUNO)
+            Click.on(MenuAgregarProducto.OPCION_CREDITO_VEHICULO_EVENTO_NINGUNO)
         );
         break;
 
@@ -98,7 +98,7 @@ public class AgregarProducto implements Task {
 
   private <T extends Actor> void guardarProductoYValidarSolicitante(T actor) {
     actor.attemptsTo(
-        Click.on(Menu_Producto.BTN_GUARDAR_PRODUCTO)
+        Click.on(MenuAgregarProducto.BTN_GUARDAR_PRODUCTO)
     );
 
     try {

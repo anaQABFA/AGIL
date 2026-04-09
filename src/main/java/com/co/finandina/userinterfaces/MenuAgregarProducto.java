@@ -2,7 +2,7 @@ package com.co.finandina.userinterfaces;
 
 import net.serenitybdd.screenplay.targets.Target;
 
-public class Menu_Producto {
+public class MenuAgregarProducto {
 
 
   public static final Target ENCABEZADO_AGREGAR_PRODUCTO = Target.the(

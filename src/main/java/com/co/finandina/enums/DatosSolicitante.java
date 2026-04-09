@@ -15,7 +15,16 @@ public enum DatosSolicitante {
   CORREO_ELECTRONICO("correoElectronico"),
   INGRESOS_BASICOS("ingresosBasicos"),
   FECHA_NACIMIENTO("fechaNacimiento"),
-  FECHA_EXPEDICION("fechaExpedicion");
+  FECHA_EXPEDICION("fechaExpedicion"),
+  ESTADO_CIVIL("estadoCivil"),
+  DEPARTAMENTO_NACIMIENTO("departamentoNacimiento"),
+  CIUDAD_NACIMIENTO("ciudadNacimiento"),
+  CIUDAD_EXPEDICION_DOCUMENTO("ciudadExpedicionDocumento"),
+  DEPARTAMENTO_RECIDENCIA("departamentoResidencia"),
+  CIUDAD_RECIDENCIA("ciudadResidencia"),
+  FECHA_ANTIGUEDAD_DOMICILIO("fechaAntiguedadDomicilio"),
+  TIPO_VIVIENDA("tipoVivienda"),
+  VEREDA("vereda");
 
   private final String clave;
   private static final Map<DatosSolicitante, String> VALORES;

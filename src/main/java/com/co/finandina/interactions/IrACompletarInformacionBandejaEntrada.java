@@ -75,12 +75,10 @@ public class IrACompletarInformacionBandejaEntrada implements Task {
             Click.on(PaginaBandejaEntrada.TXT_COMPLETAR_INFORMACION_SOLICITUD)
         );
 
-
         //Validar que cargue la pagina de completar informacion solicitud.
         actor.attemptsTo(
             WaitUntil.the(
-                    PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA,
-                    isVisible()
+                    PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA, isVisible()
                 )
                 .forNoMoreThan(30).seconds()
         );
