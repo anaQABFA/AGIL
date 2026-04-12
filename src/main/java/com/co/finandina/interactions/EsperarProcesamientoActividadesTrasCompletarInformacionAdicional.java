@@ -8,6 +8,7 @@ import com.co.finandina.exceptions.SolicitanteNoDisponibleException;
 import com.co.finandina.userinterfaces.MenuAgregarProducto;
 import com.co.finandina.userinterfaces.PaginaCompletarInformacionSolicitud;
 import com.co.finandina.userinterfaces.PaginaNuevoCasoSolicitudCredito;
+import com.co.finandina.utils.Espera;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
@@ -30,9 +31,10 @@ public class EsperarProcesamientoActividadesTrasCompletarInformacionAdicional im
             .forNoMoreThan(30).seconds(),
         Click.on(PaginaCompletarInformacionSolicitud.BTN_ACEPTAR)
     );
-    //Esperar aparesca campo trazabilidad
+    //Esperar aparesca el encabezado de informacion basica
+    Espera.diezSegundos();
     actor.attemptsTo(
-        WaitUntil.the(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD, isVisible())
+        WaitUntil.the(PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA, isVisible())
             .forNoMoreThan(300).seconds()
     );
 

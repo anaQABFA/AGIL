@@ -13,6 +13,7 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.openqa.selenium.Keys;
 
@@ -20,6 +21,14 @@ public class IrACompletarInformacionBandejaEntrada implements Task {
 
   private static final long TIEMPO_MAXIMO_ESPERA_MILLIS = 5 * 60 * 1000;
   private static final int TIEMPO_ENTRE_REINTENTOS_MILLIS = 10 * 1000;
+
+  private final Target estadoObjetivo;
+  private final String nombreEstado;
+
+  public IrACompletarInformacionBandejaEntrada(Target estadoObjetivo, String nombreEstado) {
+    this.estadoObjetivo = estadoObjetivo;
+    this.nombreEstado = nombreEstado;
+  }
 
   @Override
   public <T extends Actor> void performAs(T actor) {
@@ -65,20 +74,22 @@ public class IrACompletarInformacionBandejaEntrada implements Task {
               .forNoMoreThan(30).seconds()
       );
 
-      // Validar si el estado "Complementar información solicitud" es visible
-      boolean estadoVisible = PaginaBandejaEntrada.TXT_COMPLETAR_INFORMACION_SOLICITUD
-          .resolveFor(actor)
-          .isVisible();
+      // Validar si el estado objetivo es visible
+      boolean estadoVisible = estadoObjetivo
+          .resolveAllFor(actor)
+          .stream()
+          .anyMatch(elemento -> elemento.isVisible());
 
       if (estadoVisible) {
         actor.attemptsTo(
-            Click.on(PaginaBandejaEntrada.TXT_COMPLETAR_INFORMACION_SOLICITUD)
+            Click.on(estadoObjetivo)
         );
 
-        //Validar que cargue la pagina de completar informacion solicitud.
+        // Validar que cargue la pagina de completar informacion solicitud
         actor.attemptsTo(
             WaitUntil.the(
-                    PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA, isVisible()
+                    PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA,
+                    isVisible()
                 )
                 .forNoMoreThan(30).seconds()
         );
@@ -89,10 +100,10 @@ public class IrACompletarInformacionBandejaEntrada implements Task {
     }
 
     throw CompletarInformacionSolicitudNoDisponibleException.conMensaje(
-        "Se finaliza la automatización porque no se mostró el estado completar información solicitud en un tiempo máximo de 5 minutos."
+        "Se finaliza la automatización porque no se mostró el estado "
+            + nombreEstado
+            + " en un tiempo máximo de 5 minutos."
     );
-
-
   }
 
   private void esperarAntesDelSiguienteIntento() {
@@ -104,7 +115,19 @@ public class IrACompletarInformacionBandejaEntrada implements Task {
     }
   }
 
-  public static IrACompletarInformacionBandejaEntrada enPagina() {
-    return Tasks.instrumented(IrACompletarInformacionBandejaEntrada.class);
+  public static IrACompletarInformacionBandejaEntrada complementarInformacionSolicitud() {
+    return Tasks.instrumented(
+        IrACompletarInformacionBandejaEntrada.class,
+        PaginaBandejaEntrada.TXT_COMPLEMENTAR_INFORMACION_SOLICITUD,
+        "Complementar información solicitud"
+    );
+  }
+
+  public static IrACompletarInformacionBandejaEntrada completarInformacionAdicional() {
+    return Tasks.instrumented(
+        IrACompletarInformacionBandejaEntrada.class,
+        PaginaBandejaEntrada.TXT_COMPLETAR_INFORMACION_ADICIONAL,
+        "Completar información adicional"
+    );
   }
 }

@@ -9,6 +9,7 @@ import com.co.finandina.interactions.CompletarInformacionSolicitudProducto;
 import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
 import com.co.finandina.interactions.EsperarProcesamientoActividadesTrasCompletarInformacionAdicional;
 import com.co.finandina.interactions.IrACompletarInformacionBandejaEntrada;
+import com.co.finandina.interactions.TerminarEdiccionDelSolicitate;
 import com.co.finandina.userinterfaces.PaginaInicioSesion;
 import com.co.finandina.userinterfaces.PaginaPrincipal;
 import net.serenitybdd.screenplay.Actor;
@@ -33,7 +34,7 @@ public class RealizarRadicacionBasica implements Task {
     actor.attemptsTo(AgregarSolicitante.enPagina());
 
     //Ir a bandeja de entrada a editar solicitantes
-    actor.attemptsTo(IrACompletarInformacionBandejaEntrada.enPagina());
+    actor.attemptsTo(IrACompletarInformacionBandejaEntrada.complementarInformacionSolicitud());
 
     //Completar informacion solicitud editar solicitante
     actor.attemptsTo(CompletarInformacionSolicitudProducto.enPagina());
@@ -42,7 +43,7 @@ public class RealizarRadicacionBasica implements Task {
     actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.enPagina());
 
     //Terminar de editar Solicitante(Informacion Basica, Informacion de contacto y estado de solud) y generar Documento
-
+    actor.attemptsTo(TerminarEdiccionDelSolicitate.enPagina());
     //Terminar de editar producto y generar documento
 
     //Dar sigueinte y esperar que se procesen las actividades
