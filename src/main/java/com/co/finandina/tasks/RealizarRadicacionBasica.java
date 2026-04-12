@@ -7,6 +7,7 @@ import com.co.finandina.interactions.AgregarProducto;
 import com.co.finandina.interactions.AgregarSolicitante;
 import com.co.finandina.interactions.CompletarInformacionSolicitudProducto;
 import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
+import com.co.finandina.interactions.EsperarProcesamientoActividadesTrasCompletarInformacionAdicional;
 import com.co.finandina.interactions.IrACompletarInformacionBandejaEntrada;
 import com.co.finandina.userinterfaces.PaginaInicioSesion;
 import com.co.finandina.userinterfaces.PaginaPrincipal;
@@ -38,10 +39,11 @@ public class RealizarRadicacionBasica implements Task {
     actor.attemptsTo(CompletarInformacionSolicitudProducto.enPagina());
 
     //dar siguiente y esperar que se procesen las actividades
+    actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.enPagina());
 
-    //ir a administracion y editar solicitantes
+    //Terminar de editar Solicitante(Informacion Basica, Informacion de contacto y estado de solud) y generar Documento
 
-    //En administracion editar Producto
+    //Terminar de editar producto y generar documento
 
     //Dar sigueinte y esperar que se procesen las actividades
 

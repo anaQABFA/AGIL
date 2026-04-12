@@ -9,7 +9,17 @@ public enum DatosProducto {
 
   PRODUCTO("producto"),
   SUBPRODUCTO("subproducto"),
-  EVENTO("evento");
+  EVENTO("evento"),
+  PLAZO("plazo"),
+  ORIGEN_COMPRA("origenCompra"),
+  DEPARTAMENTO("departamento"),
+  CIUDAD("ciudad"),
+  CONCESIONARIO("concesionario"),
+  FACECOLDA("facecolda"),
+  MODELO("modelo"),
+  TIPO_LINEA_VEHICULO("tipoLineaVehiculo"),
+  PLAN_VEHICULO("planVehiculo"),
+  DIA_PAGO_CREDITO("diaPagoCredito");
 
   private final String clave;
   private static final Map<DatosProducto, String> VALORES;

@@ -109,12 +109,9 @@ public class MenuEditarSolicitante {
   public static final Target TXT_TIPO_OCUPACION = Target.the(
           "Caja de texto donde se ingresa el tipo de ocupacion")
       .locatedBy("//div[@data-render-xpath = 'ActividadEconomica.TipoOcupacion']//input[@type = 'text']");
-  public static final Target SELECTOR_TIPO_CIIU = Target.the(
-          "Selector tipo CIIU")
-      .locatedBy("//input[@id= 'combo-ba6a1c0c-e204-4c78-8ff3-23f696836171']");
-  public static final Target OPCION_ASALARIADOS_TIPO_CIIU = Target.the(
-          "Opcion de Asalariados: Personas naturales y sucesiones ilíquidas, cuyos ingresos provengan de la relación labo para tipo CIIU")
-      .locatedBy("//li[@id= 'opt-51']");
+  public static final Target TXT_TIPO_CIIU = Target.the(
+          "Caja de texto donde se ingresa el  tipo CIIU")
+      .locatedBy("//div[@data-render-xpath = 'ActividadEconomica.TipoCIIU']//input[@type = 'text']");
   public static final Target SELECTOR_TIPO_SECTOR_ECONOMICO = Target.the(
           "Selector sector economico")
       .locatedBy("//input[@id= 'combo-07d54932-4be8-4240-b70b-8af797975937']");

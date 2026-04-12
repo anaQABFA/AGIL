@@ -1,7 +1,6 @@
 package com.co.finandina.interactions;
 
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClickable;
-import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 import com.co.finandina.enums.DatosSolicitante;
 import com.co.finandina.userinterfaces.MenuEditarSolicitante;
@@ -78,7 +77,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     Espera.unSegundo();
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.TXT_FECHA_INICIO_ACTIVIDAD, isClickable())
-            .forNoMoreThan(30).seconds(),
+            .forNoMoreThan(30).seconds());
+    MenuEditarSolicitante.TXT_FECHA_INICIO_ACTIVIDAD.resolveFor(actor).clear();
+    actor.attemptsTo(
         Enter.theValue(fechaInicioActividad)
             .into(MenuEditarSolicitante.TXT_FECHA_INICIO_ACTIVIDAD),
         Enter.keyValues(Keys.TAB)
@@ -90,7 +91,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
     Espera.unSegundo();
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ACTUAL, isClickable())
-            .forNoMoreThan(30).seconds(),
+            .forNoMoreThan(30).seconds());
+    MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ACTUAL.resolveFor(actor).clear();
+    actor.attemptsTo(
         Enter.theValue(fechaIngresoTrabajoActual)
             .into(MenuEditarSolicitante.TXT_FECHA_INGRESO_TRABAJO_ACTUAL),
         Enter.keyValues(Keys.TAB)
@@ -125,7 +128,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
   private <T extends Actor> void ingresarTipoProfesion(T actor, String tipoProfesion) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.TXT_TIPO_PROFESION, isClickable())
-            .forNoMoreThan(30).seconds(),
+            .forNoMoreThan(30).seconds());
+    MenuEditarSolicitante.TXT_TIPO_PROFESION.resolveFor(actor).clear();
+    actor.attemptsTo(
         Enter.theValue(tipoProfesion)
             .into(MenuEditarSolicitante.TXT_TIPO_PROFESION)
     );
@@ -153,7 +158,9 @@ public class CompletarActividadEconomicaSolicitante implements Task {
   private <T extends Actor> void ingresarTipoOcupacion(T actor, String tipoOcupacion) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.TXT_TIPO_OCUPACION, isClickable())
-            .forNoMoreThan(30).seconds(),
+            .forNoMoreThan(30).seconds());
+    MenuEditarSolicitante.TXT_TIPO_OCUPACION.resolveFor(actor).clear();
+    actor.attemptsTo(
         Enter.theValue(tipoOcupacion)
             .into(MenuEditarSolicitante.TXT_TIPO_OCUPACION)
     );
@@ -166,23 +173,20 @@ public class CompletarActividadEconomicaSolicitante implements Task {
 
   private <T extends Actor> void seleccionarTipoCiiu(T actor, String tipoCiiu) {
     actor.attemptsTo(
-        WaitUntil.the(MenuEditarSolicitante.SELECTOR_TIPO_CIIU, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarSolicitante.SELECTOR_TIPO_CIIU)
+        WaitUntil.the(MenuEditarSolicitante.TXT_TIPO_CIIU, isClickable())
+            .forNoMoreThan(30).seconds());
+    MenuEditarSolicitante.TXT_TIPO_CIIU.resolveFor(actor).clear();
+    actor.attemptsTo(
+        Enter.theValue(tipoCiiu)
+            .into(MenuEditarSolicitante.TXT_TIPO_CIIU)
+    );
+    Espera.unSegundo();
+    actor.attemptsTo(
+        Enter.keyValues(Keys.ENTER)
+            .into(MenuEditarSolicitante.TXT_TIPO_CIIU)
     );
 
-    switch (tipoCiiu) {
-      case "Asalariados":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_ASALARIADOS_TIPO_CIIU)
-        );
-        break;
 
-      default:
-        throw new IllegalArgumentException(
-            "Tipo CIIU no soportado para solicitante: " + tipoCiiu
-        );
-    }
   }
 
   private <T extends Actor> void seleccionarTipoSectorEconomico(T actor, String tipoSectorEconomico) {

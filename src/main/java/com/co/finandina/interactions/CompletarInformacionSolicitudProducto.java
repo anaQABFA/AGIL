@@ -64,11 +64,15 @@ public class CompletarInformacionSolicitudProducto implements Task {
         CompletarInformacionFinancieraSolicitante.enPagina()
     );
 
-    //Llenar Informacion adiccional
+    //Llenar Informacion adiccional solicitante
     actor.attemptsTo(
         CompletarInformacionAdiccionalSolicitante.enPagina()
     );
 
+    //LLenar Informacion addicional Producto
+    actor.attemptsTo(
+        CompletarInformacionAdiccionalProducto.enPagina()
+    );
 
 
   }
