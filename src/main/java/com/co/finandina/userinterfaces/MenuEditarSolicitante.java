@@ -13,10 +13,10 @@ public class MenuEditarSolicitante {
   public static final Target ENCABEZADO_CATEGORIA_INFORMACION_BASICA_EDITAR_SOLICITANTE = Target.the(
           "Encabezado categoria informacion basica")
       .locatedBy("//a[@title = 'Información Básica']");
-  public static final Target RADIBUTTON_NO_SEGUNDO_NOMBRE = Target.the(
+  public static final Target RADIOBUTTON_NO_SEGUNDO_NOMBRE = Target.the(
           "Radiobuton No para seleccionar si tiene segundo nombre")
       .locatedBy("//div[@data-render-xpath = 'PersonaNatural.bTieneSegundoNombre']//label[normalize-space()='No']");
-  public static final Target RADIBUTTON_NO_SEGUNDO_APELLIDO = Target.the(
+  public static final Target RADIOBUTTON_NO_SEGUNDO_APELLIDO = Target.the(
           "Radiobuton No para seleccionar si tiene segundo apellido")
       .locatedBy("//div[@data-render-xpath = 'PersonaNatural.bTieneSegundoApellido']//label[normalize-space()='No']");
   public static final Target SELECTOR_ESTADO_CIVIL = Target.the(
@@ -134,25 +134,25 @@ public class MenuEditarSolicitante {
           "Encabezado categoria informacion adicional")
       .locatedBy("//a[@title = 'Información Adicional']");
 
-  public static final Target RADIBUTTON_NO_PREGUNTA_B = Target.the(
+  public static final Target RADIOBUTTON_NO_PREGUNTA_B = Target.the(
           "Radiobuton No para responder la pregunta de informacion adicional B")
       .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bFamRepreDerInterna']//label[normalize-space()='No']");
-  public static final Target RADIBUTTON_NO_PREGUNTA_C = Target.the(
+  public static final Target RADIOBUTTON_NO_PREGUNTA_C = Target.the(
           "Radiobuton No para responder la pregunta de informacion adicional C")
       .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bFuncionarioPublico']//label[normalize-space()='No']");
-  public static final Target RADIBUTTON_NO_PREGUNTA_RESIDENTE_EE = Target.the(
+  public static final Target RADIOBUTTON_NO_PREGUNTA_RESIDENTE_EE = Target.the(
           "Radiobuton No para responder la pregunta de informacion adicional residente en EE.UU")
       .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bCiudadResidenEE']//label[normalize-space()='No']");
-  public static final Target RADIBUTTON_NO_PREGUNTA_RESIDENTE_PAIS_DIFERENTE = Target.the(
+  public static final Target RADIOBUTTON_NO_PREGUNTA_RESIDENTE_PAIS_DIFERENTE = Target.the(
           "Radiobuton No para responder la pregunta de informacion adicional residente en pais diferente")
       .locatedBy("//div[@data-render-xpath = 'idDeclaraciondeFACTSFA.bResFiscalPaisDiferen']//label[normalize-space()='No']");
   public static final Target BTN_GUARDAR = Target.the(
           "Boton guardar")
       .locatedBy("//span[contains(text(), 'Guardar')]");
-  public static final Target RADIBUTTON_NO_DECLARAR_PREEXISTENCIA = Target.the(
+  public static final Target RADIOBUTTON_NO_DECLARAR_PREEXISTENCIA = Target.the(
           "Radiobutton no para declarar preexistencia")
       .locatedBy("//div[@data-render-xpath = 'PersonaNatural.DeclaraPreexistencia']//label[normalize-space()='No']");
-  public static final Target RADIBUTTON_NO_EMPLEADO_BANCO = Target.the(
+  public static final Target RADIOBUTTON_NO_EMPLEADO_BANCO = Target.the(
           "Radiobutton no para empleado banco")
       .locatedBy("//div[@data-render-xpath = 'VariablesControl.EsEmpleadoBanco']//label[normalize-space()='No']");
   public static final Target ENCABEZADO_CATEGORIA_INFORMACION_DE_CONTACTO_EDITAR_SOLICITANTE = Target.the(
@@ -191,6 +191,70 @@ public class MenuEditarSolicitante {
   public static final Target OPCION_REGIMEN_COMUN_TIPO_CONTRIBUYENTE = Target.the(
           "Opcion Regimen Comun del selector tipo contribuyente")
       .locatedBy("//li[@id = 'opt-2']");
+  public static final Target ENCABEZADO_CATEGORIA_ESTADO_DE_SALUD_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria estado de salud")
+      .locatedBy("//a[@title = 'Estado de Salud']");
+  public static final Target RADIOBUTTON_NO_PREGUNTAS_LISTA_CHEQUEO = Target.the(
+          "Radiobutton opcion no como respuesta a la lista de chequeo")
+      .locatedBy("//div[@data-render-id = '475d6a97-f063-4210-86cd-fed0e4b95518']//label[normalize-space()='No']");
+  public static final Target RADIOBUTTON_NO_DECLARACION_ENFERMEDAD_DIFERENTE = Target.the(
+          "Radiobutton opcion no como respuesta a la declaracion de una enfermedad diferente")
+      .locatedBy("//div[@data-render-xpath = 'DeclaracionAsegurabilidad.PadeceEnfermedadDiferente']//label[normalize-space()='No']");
+  public static final Target TXT_PESO = Target.the(
+          "Campo de texto donde se ingresa el peso")
+      .locatedBy("//input[@aria-labelledby = 'label-4aa53979-d71c-4614-8660-cd48aafe03bb']");
+  public static final Target TXT_ESTATURA = Target.the(
+          "Campo de texto donde se ingresa la estatura")
+      .locatedBy("//input[@aria-labelledby = 'label-5048851b-8abb-4741-9f66-a90c11b7f132']");
+  public static final Target RADIOBUTTON_NO_PRACTICAS_ALGUN_DEPORTE = Target.the(
+          "Radiobutton opcion no como respuesta a la pregunta practicas algun deporte")
+      .locatedBy("//div[@data-render-xpath = 'DeclaracionAsegurabilidad.bPracticaDeporte']//label[normalize-space()='No']");
+  public static final Target SELECTOR_SEGURO_VIDA = Target.the(
+          "Selector seguro de vida")
+      .locatedBy("//input[@id = 'combo-cb167918-8d93-401b-9f00-ecab16b6fcfe']");
+  public static final Target OPCION_LOS_DE_LEY_SEGURO_VIDA = Target.the(
+          "Opcion los de ley seguro de vida")
+      .locatedBy("//li[@id = 'opt-1']");
+  public static final Target BTN_GENERAR_DOCUMENTOS = Target.the(
+          "Boton Generar documentos")
+      .locatedBy("//button[normalize-space()='Generar documentos']");
+  public static final Target DOCUMENTOS_GENERADOS = Target.the(
+          "Documentos generados")
+      .locatedBy("//li[@class = 'ui-bizagi-document-upload-item']");
+  public static final Target ENCABEZADO_CATEGORIA_RELACION_PATRIMONIAL_Y_REFERENCIAS_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria Relacion patrimonial y referencias")
+      .locatedBy("//a[@title = 'Relación Patrimonial y Referencias']");
+  public static final Target BTN_ADICIONAR_REFERENCIAS = Target.the(
+          "Boton agregar referencias")
+      .locatedBy("//li[@title = 'Adicionar Referencias']");
+  public static final Target SELECTOR_TIPO_REFERENCIA = Target.the(
+          "Selector tipo referecia")
+      .locatedBy("//input[@id = 'combo-fdb068ef-f4d4-4a2a-93ba-ae85f0d8f13d']");
+  public static final Target OPCION_REFERENCIA_PERSONAL_TIPO_REFERENCIA = Target.the(
+          "Opcion Referencia Personal en Selector tipo referecia")
+      .locatedBy("//li[@id = 'opt-2']");
+  public static final Target TXT_NOMBRE_REFERENCIA = Target.the(
+          "Campo de texto donde se ingresa el nommbre completo de la referencia referecia")
+      .locatedBy("//input[@aria-labelledby = 'label-02b312ac-797f-49c0-9438-823b802e1300']");
+  public static final Target SELECTOR_RELACION_FILIAL = Target.the(
+          "Selector relacion filial")
+      .locatedBy("//input[@id = 'combo-10ee31f3-4390-498e-87d3-0c6a5297266e']");
+  public static final Target OPCION_TIO_RELACION_FILIAL = Target.the(
+          "Opcion Tio/a en selector relacion filial")
+      .locatedBy("//li[@id = 'opt-6']");
+  public static final Target TXT_DIRECCION_REFERENCIA = Target.the(
+          "Campo de texto en el que se ingresa la direccion de la referencia")
+      .locatedBy("//input[@aria-labelledby = 'label-d9a63fc5-4a71-45d1-a7fb-37d6932dad40']");
+  public static final Target TXT_TELEFONO_REFERENCIA = Target.the(
+          "Campo de texto donde se ingresa el telefono de la referencia")
+      .locatedBy("//input[@aria-labelledby = 'label-500abf36-ca42-4dc5-b9cf-40d9b97a449d']");
+  public static final Target TXT_CIUDAD_REFERENCIA = Target.the(
+          "Campo de texto donde se ingresa la ciudad de la referencia")
+      .locatedBy("//span[@class = 'ui-bizagi-render-control control-required ui-bizagi-cell-search']//input");
+  public static final Target BTN_GUARDAR_REFERENCIA = Target.the(
+          "Boton para guardar la referencia")
+      .locatedBy("//div[@data-render-xpath = 'Referenciacion.Referencias']//li[@data-action= 'save']");
+
 
 
 }

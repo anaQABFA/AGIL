@@ -43,8 +43,8 @@ public class CompletarInformacionBasicaSolicitante implements Task {
 
   private <T extends Actor> void seleccionarSegundoNombreYApellido(T actor) {
     actor.attemptsTo(
-        Click.on(MenuEditarSolicitante.RADIBUTTON_NO_SEGUNDO_NOMBRE),
-        Click.on(MenuEditarSolicitante.RADIBUTTON_NO_SEGUNDO_APELLIDO)
+        Click.on(MenuEditarSolicitante.RADIOBUTTON_NO_SEGUNDO_NOMBRE),
+        Click.on(MenuEditarSolicitante.RADIOBUTTON_NO_SEGUNDO_APELLIDO)
     );
   }
 

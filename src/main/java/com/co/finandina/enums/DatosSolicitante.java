@@ -44,7 +44,13 @@ public enum DatosSolicitante {
   ESTRACTO_VIVIENDA("estractoVivienda"),
   CIUDAD_DONDE_TRABAJA("ciudadDondeTrabaja"),
   TELEFONO_OFICINA("telefonoOficina"),
-  TIPO_CONTRIBUYENTE("tipo_contribuyente");
+  TIPO_CONTRIBUYENTE("tipo_contribuyente"),
+  TIPO_REFERENCIA("tipoReferencia"),
+  NOMBRE_REFERENCIA("nombreReferencia"),
+  RELACION_FILIAL("relacionFilial"),
+  DIRECCION_REFERENCIA("direccionReferencia"),
+  TELEFONO_REFERENCIA("telefonoReferencia"),
+  CIUDAD_REFERENCIA("ciudadReferencia");
 
   private final String clave;
   private static final Map<DatosSolicitante, String> VALORES;
