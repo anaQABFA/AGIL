@@ -82,6 +82,52 @@ public class MenuEditarProducto {
   public static final Target BTN_GUARDAR = Target.the(
           "Boton guardar")
       .locatedBy("//span[contains(text(), 'Guardar')]");
+  public static final Target RADIOBUTTON_SI_ACEPTAR_PRODUCTO = Target.the(
+          "Radiobuto Si para aceptar producto")
+      .locatedBy("//div[@data-render-xpath= 'AceptaProducto']//label[normalize-space()='Si']");
+  public static final Target BTN_RECALCUAL_CUOTA = Target.the(
+          "Boton Recalcular cuota")
+      .locatedBy("//input[@title = 'Re Calcular Cuota']");
+  public static final Target RADIOBUTTON_NO_INCLUYE_GPS = Target.the(
+          "Radiobuto No para incluye GPS")
+      .locatedBy("//div[@data-render-xpath= 'idGPS.bIncluyeGPS']//label[normalize-space()='No']");
+  public static final Target SELECTOR_DEPARTAMENTO_CIRCULACION = Target.the(
+          "Selector departamento de circulacion")
+      .locatedBy("//input[@id = 'combo-02f1494b-b590-4afa-9eba-301282cf9a36']");
+  public static final Target OPCION_CUNDINAMARCA_DEPARTAMENTO_CIRCULACION = Target.the(
+          "Opcion Cundinamarca para el selector departamento de circulacion")
+      .locatedBy("//li[@id = 'opt-14']");
+  public static final Target SELECTOR_CIUDAD_CIRCULACION = Target.the(
+          "Selector ciudad de circulacion")
+      .locatedBy("//input[@id = 'combo-78ca6260-de58-4c68-8f87-d037369a9221']");
+  public static final Target OPCION_CHIA_CIUDAD_CIRCULACION = Target.the(
+          "Opcion CHIA para el selector ciudad de circulacion")
+      .locatedBy("//li[@id = 'opt-101']");
+  public static final Target SELECTOR_FECHA_CORTE = Target.the(
+          "Selector fecha corte")
+      .locatedBy("//input[@id = 'combo-73f504e6-218f-477f-a514-7d00548cce6e']");
+  public static final Target OPCION_GRUPO_LIQUIDACION_FECHA_CORTE = Target.the(
+          "Opcion Grupo de liquidacion dia 2 para el selector fecha corte")
+      .locatedBy("//li[@id = 'opt-1']");
+  public static final Target SELECTOR_PERIODO_CUOTA_MANEJO = Target.the(
+          "Selector periodo cuota de manejo")
+      .locatedBy("//input[@id = 'combo-ffac96fd-c87f-476d-90d5-13c5120c6fdc']");
+  public static final Target OPCION_MENSUAL_PERIODO_CUOTA_MANEJO = Target.the(
+          "Opcion Mensual para el selector periodo cuota de manejo")
+      .locatedBy("//li[@id = 'opt-1']");
+  public static final Target SELECTOR_LUGAR_ENTREGA = Target.the(
+          "Selector lugar de entrega de la tarjeta")
+      .locatedBy("//input[@id = 'combo-c9d1ac58-f9e7-4ed8-8e3e-62e92232b33e']");
+  public static final Target OPCION_DIRECCION_RECIDENCIA_LUGAR_ENTREGA = Target.the(
+          "Opcion Direccion de residencia para el selector periodo cuota de manejo")
+      .locatedBy("//li[@id = 'opt-1']");
+  public static final Target TXT_VALOR_CUOTA_MANEJO = Target.the(
+          "Campo de texto donde se ingresa el valor de la cuota de manejo")
+      .locatedBy("//input[@aria-labelledby = 'label-3a15bd26-2a3a-461d-b70b-ba447987a90c']");
+
+
+
+
 
 
 }

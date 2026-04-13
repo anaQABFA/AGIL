@@ -9,7 +9,9 @@ import com.co.finandina.interactions.CompletarInformacionSolicitudProducto;
 import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
 import com.co.finandina.interactions.EsperarProcesamientoActividadesTrasCompletarInformacionAdicional;
 import com.co.finandina.interactions.IrACompletarInformacionBandejaEntrada;
+import com.co.finandina.interactions.TerminarEdiccionDelProducto;
 import com.co.finandina.interactions.TerminarEdiccionDelSolicitate;
+import com.co.finandina.userinterfaces.PaginaCompletarInformacionSolicitud;
 import com.co.finandina.userinterfaces.PaginaInicioSesion;
 import com.co.finandina.userinterfaces.PaginaPrincipal;
 import net.serenitybdd.screenplay.Actor;
@@ -44,11 +46,19 @@ public class RealizarRadicacionBasica implements Task {
 
     //Terminar de editar Solicitante(Informacion Basica, Informacion de contacto y estado de solud) y generar Documento
     actor.attemptsTo(TerminarEdiccionDelSolicitate.enPagina());
+
     //Terminar de editar producto y generar documento
+    actor.attemptsTo(TerminarEdiccionDelProducto.enPagina());
 
     //Dar sigueinte y esperar que se procesen las actividades
+    actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.enPagina());
 
-    //llenar observacion y dar sigueinte
+    //llenar trazabilidad y dar siguiente esperando procesamiento de actividades
+    actor.attemptsTo(
+        Enter.theValue("ok")
+            .into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
+    );
+    actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.enPagina());
 
     //cargar archivo y llenar observacion en el submenu de documentos
 

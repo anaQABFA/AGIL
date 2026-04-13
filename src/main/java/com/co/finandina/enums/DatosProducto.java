@@ -19,7 +19,13 @@ public enum DatosProducto {
   MODELO("modelo"),
   TIPO_LINEA_VEHICULO("tipoLineaVehiculo"),
   PLAN_VEHICULO("planVehiculo"),
-  DIA_PAGO_CREDITO("diaPagoCredito");
+  DIA_PAGO_CREDITO("diaPagoCredito"),
+  DEPARTAMENTO_CIRCULACION("departamentoCirculacion"),
+  CIUDAD_CIRCULACION("ciudadCirculacion"),
+  FECHA_CORTE("fechaCorte"),
+  PERIODO_CUOTA_MANEJO("periodoCuotaManejo"),
+  LUGAR_ENTREGA("lugarEntrega"),
+  VALOR_CUOTA_MANEJO("valorCuotaManejo");
 
   private final String clave;
   private static final Map<DatosProducto, String> VALORES;

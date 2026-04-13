@@ -34,6 +34,11 @@ public class PaginaCompletarInformacionSolicitud {
   public static final Target TXT_TRAZABILIDAD = Target.the(
           "Campo de texto Trazabilidad")
       .locatedBy("//*[@aria-labelledby = 'label-65a50a73-50cc-4cd4-8cf6-58174a9fabf3']");
-
+  public static final Target CELDAS_INFORMACION_PRODUCTOS = Target.the(
+          "Celdas informacion productos")
+      .locatedBy("//div[@id = 'Solicitud_ProductosSolicitados']//*[@data-bizagi-component = 'cells']");
+  public static final Target BTN_EDITAR_INFORMACION_PRODUCTOS_OFRECIDOS = Target.the(
+          "Boton para editar la informacion de los productos ofrecidos")
+      .locatedBy("//li[contains(@alt, 'Editar Productos Ofrecidos')]");
 
 }
