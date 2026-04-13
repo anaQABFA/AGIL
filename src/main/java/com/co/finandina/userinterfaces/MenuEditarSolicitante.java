@@ -149,4 +149,48 @@ public class MenuEditarSolicitante {
   public static final Target BTN_GUARDAR = Target.the(
           "Boton guardar")
       .locatedBy("//span[contains(text(), 'Guardar')]");
+  public static final Target RADIBUTTON_NO_DECLARAR_PREEXISTENCIA = Target.the(
+          "Radiobutton no para declarar preexistencia")
+      .locatedBy("//div[@data-render-xpath = 'PersonaNatural.DeclaraPreexistencia']//label[normalize-space()='No']");
+  public static final Target RADIBUTTON_NO_EMPLEADO_BANCO = Target.the(
+          "Radiobutton no para empleado banco")
+      .locatedBy("//div[@data-render-xpath = 'VariablesControl.EsEmpleadoBanco']//label[normalize-space()='No']");
+  public static final Target ENCABEZADO_CATEGORIA_INFORMACION_DE_CONTACTO_EDITAR_SOLICITANTE = Target.the(
+          "Encabezado categoria informacion de contacto")
+      .locatedBy("//a[@title = 'Información de contacto']");
+  public static final Target SELECTOR_ZONA_RECIDENCIAL = Target.the(
+          "Selector zona recidencial")
+      .locatedBy("//input[@id= 'combo-133b48c5-686d-43d3-9fa5-50e808fbbcb1']");
+  public static final Target OPCION_RURAL_ZONA_RECIDENCIAL = Target.the(
+          "Opcion Rural del selector zona recidencial")
+      .locatedBy("//li[@id= 'opt-1']");
+  public static final Target TXT_TELEFONO_RECIDENCIA = Target.the(
+          "Caja de texto donde se ingresa el telefono de recidencia")
+      .locatedBy("//input[@aria-labelledby= 'label-f415baa8-8571-4a28-bdb1-4901ed3daab1']");
+  public static final Target TXT_BARRIO = Target.the(
+          "Caja de texto donde se ingresa el barrio")
+      .locatedBy("//input[@aria-labelledby= 'label-66766385-dcb2-46e8-8d6b-9123ff7a784c']");
+  public static final Target SELECTOR_ESTRACTO_VIVIENDA = Target.the(
+          "Selector estracto de vivienda")
+      .locatedBy("//input[@id = 'combo-15bec34e-9bd5-4b2a-af02-71e81b50c7af']");
+  public static final Target OPCION_2_ESTRACTO_VIVIENDA = Target.the(
+          "Opcion 2 del selector estracto de vivienda")
+      .locatedBy("//li[@id = 'opt-52']");
+  public static final Target SELECTOR_CIUDAD_DONDE_TRABAJA = Target.the(
+          "selector ciudad donde trabaja")
+      .locatedBy("//input[@id = 'combo-5024f8fa-af93-4a79-bc0f-242a88a3ddeb']");
+  public static final Target OPCION_CHIA_CIUDAD_DONDE_TRABAJA = Target.the(
+          "Opcion CHIA del selector ciudad donde trabaja")
+      .locatedBy("//li[@id = 'opt-101']");
+  public static final Target TXT_TELEFONO_OFICINA = Target.the(
+          "Campo de texto donde se ingresa el telefono de la oficina")
+      .locatedBy("//input[@aria-labelledby= 'label-5b027f55-11e3-4d6a-bdbe-7738e3f80066']");
+  public static final Target SELECTOR_TIPO_CONTRIBUYENTE = Target.the(
+          "Selector tipo contribuyente")
+      .locatedBy("//input[@id = 'combo-af666da0-f9c4-42b7-be6c-7e4fa07cff43']");
+  public static final Target OPCION_REGIMEN_COMUN_TIPO_CONTRIBUYENTE = Target.the(
+          "Opcion Regimen Comun del selector tipo contribuyente")
+      .locatedBy("//li[@id = 'opt-2']");
+
+
 }

@@ -37,7 +37,14 @@ public enum DatosSolicitante {
   TIPO_SECTOR_ECONOMICO("tipoSectorEconomico"),
   TOTAL_ACTIVOS("totalActivos"),
   GASTO_PERSONAL("gastoPersonal"),
-  TOTAL_PASIVOS("totalPasivos");
+  TOTAL_PASIVOS("totalPasivos"),
+  TIPO_ZONA_RECIDENCIAL("tipoZonaRecidencial"),
+  TELEFONO_RECIDENCIA("telefonoRecidencia"),
+  BARRIO("barrio"),
+  ESTRACTO_VIVIENDA("estractoVivienda"),
+  CIUDAD_DONDE_TRABAJA("ciudadDondeTrabaja"),
+  TELEFONO_OFICINA("telefonoOficina"),
+  TIPO_CONTRIBUYENTE("tipo_contribuyente");
 
   private final String clave;
   private static final Map<DatosSolicitante, String> VALORES;
