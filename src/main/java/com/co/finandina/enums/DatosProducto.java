@@ -17,6 +17,7 @@ public enum DatosProducto {
   CONCESIONARIO("concesionario"),
   FACECOLDA("facecolda"),
   MODELO("modelo"),
+  MONTO_CUOTA_INICIAL("montoCuotaInicial"),
   TIPO_LINEA_VEHICULO("tipoLineaVehiculo"),
   PLAN_VEHICULO("planVehiculo"),
   DIA_PAGO_CREDITO("diaPagoCredito"),

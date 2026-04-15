@@ -50,7 +50,7 @@ public class TerminarEdiccionDelSolicitate implements Task {
         telefonoOficina,
         tipoContribuyente
     );
-    completarEstadoDeSalud(actor);
+ //   completarEstadoDeSalud(actor);
     agregarReferencias(
         actor,
         tipoReferencia,

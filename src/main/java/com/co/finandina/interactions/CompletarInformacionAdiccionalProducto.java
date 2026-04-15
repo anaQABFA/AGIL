@@ -26,6 +26,7 @@ public class CompletarInformacionAdiccionalProducto implements Task {
     String concesionario = DatosProducto.CONCESIONARIO.valor().trim();
     String facecolda = DatosProducto.FACECOLDA.valor().trim();
     String modelo = DatosProducto.MODELO.valor().trim();
+    String montoCuotaInicial = DatosProducto.MONTO_CUOTA_INICIAL.valor().trim();
     String tipoLineaVehiculo = DatosProducto.TIPO_LINEA_VEHICULO.valor().trim();
     String planVehiculo = DatosProducto.PLAN_VEHICULO.valor().trim();
     String diaPagoCredito = DatosProducto.DIA_PAGO_CREDITO.valor().trim();
@@ -39,6 +40,7 @@ public class CompletarInformacionAdiccionalProducto implements Task {
     seleccionarConcesionario(actor, concesionario);
     agregarFacecolda(actor, facecolda);
     ingresarModelo(actor, modelo);
+    ingresarMontoCuotaInicia(actor, montoCuotaInicial);
     seleccionarNoVehiculoCarga(actor);
     calcularGarantia(actor);
     seleccionarTipoLineaVehiculo(actor, tipoLineaVehiculo);
@@ -181,6 +183,15 @@ public class CompletarInformacionAdiccionalProducto implements Task {
             .forNoMoreThan(30).seconds(),
         Enter.theValue(modelo)
             .into(MenuEditarProducto.TXT_MODELO)
+    );
+  }
+
+  private <T extends Actor> void ingresarMontoCuotaInicia(T actor, String monto) {
+    actor.attemptsTo(
+        WaitUntil.the(MenuEditarProducto.TXT_MONTO_CUOTA_INICIAL, isClickable())
+            .forNoMoreThan(30).seconds(),
+        Enter.theValue(monto)
+            .into(MenuEditarProducto.TXT_MONTO_CUOTA_INICIAL)
     );
   }
 

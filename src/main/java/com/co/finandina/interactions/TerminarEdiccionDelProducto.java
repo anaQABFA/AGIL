@@ -33,6 +33,10 @@ public class TerminarEdiccionDelProducto implements Task {
 
     //LLenar trazabilidad
     actor.attemptsTo(
+        WaitUntil.the(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD, isClickable())
+            .forNoMoreThan(30).seconds()
+    );
+    actor.attemptsTo(
         Enter.theValue("ok")
             .into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
     );

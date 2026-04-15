@@ -52,6 +52,9 @@ public class MenuEditarProducto {
   public static final Target TXT_MODELO = Target.the(
           "Caja de texto donde va el modelo")
       .locatedBy("//input[@aria-labelledby = 'label-ada32b41-e9e6-4dbd-9e87-1bb3077b0296']");
+  public static final Target TXT_MONTO_CUOTA_INICIAL = Target.the(
+          "Caja de texto donde ingresa el monto de la cuota inicial")
+      .locatedBy("//input[@aria-labelledby  = 'label-b564c764-c2f8-4ad3-baeb-3a9bcfe7df3c']");
   public static final Target RADIOBUTTON_NO_VEHICULO_CARGA = Target.the(
           "Radiobuto No Vehiculo carga")
       .locatedBy("//div[@data-render-xpath= 'VehiculoSolicitado.VehiculodeCarga']//label[normalize-space()='No']");

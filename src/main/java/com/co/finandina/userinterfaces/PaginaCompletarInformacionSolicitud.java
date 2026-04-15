@@ -40,5 +40,23 @@ public class PaginaCompletarInformacionSolicitud {
   public static final Target BTN_EDITAR_INFORMACION_PRODUCTOS_OFRECIDOS = Target.the(
           "Boton para editar la informacion de los productos ofrecidos")
       .locatedBy("//li[contains(@alt, 'Editar Productos Ofrecidos')]");
+  public static final Target RADIOBUTTON_NO_REASIGNAR_ACTIVIDAD = Target.the(
+          "Radiobutton No reasiganar actividad")
+      .locatedBy("//div[@data-render-xpath = 'Solicitud.InfoReasignRecibirDocs.ReasignarActividad']//label[normalize-space()='No']");
+  public static final Target BTN_ABRIR_SUBIR_DOCUMENTOS = Target.the(
+          "Botones para habilitar el subir archivo en el paso de cargar documentos")
+      .locatedBy("//*[@data-render-xpath='ImagenDocumento']//a");
+  public static final Target BTN_SUBIR_SOPORTE = Target.the(
+          "Boton para subir el documento de soporte en el paso de cargar documentos")
+      .locatedBy("//input[@type='file']");
+  public static final Target BTN_CONFIRMAR_SUBIR_SOPORTE = Target.the(
+          "Boton para confirmar la subida del documento de soporte en el paso de subir documentos")
+      .locatedBy("//*[@class= 'ui-button-text' and text()= 'Subir']");
+  public static final Target LOODER_FINALIZAR = Target.the(
+          "Looder para finalizar la transaccion")
+      .locatedBy("//*[@class = 'ui-bizagi-render-waiting-message ui-widget-content ui-corner-all']");
+  public static final Target TXT_ESTADO_TRANSACCION = Target.the(
+          "Caja de texto estado de la transaccion")
+      .locatedBy("//div[@data-render-xpath = 'Solicitud.EstadoSolicitud']//label[@class = 'readonly-control']");
 
 }

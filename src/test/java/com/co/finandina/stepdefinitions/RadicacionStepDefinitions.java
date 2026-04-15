@@ -1,8 +1,10 @@
 package com.co.finandina.stepdefinitions;
 
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static org.hamcrest.Matchers.equalTo;
 
 import com.co.finandina.questions.ElLogoDeFinandinaEsVisible;
+import com.co.finandina.questions.ValidarEstadoTransacionFabricaDeCredito;
 import com.co.finandina.tasks.InicioSesion;
 import com.co.finandina.tasks.RealizarRadicacionBasica;
 import io.cucumber.java.es.Cuando;
@@ -18,11 +20,12 @@ public class RadicacionStepDefinitions {
     OnStage.theActorInTheSpotlight().attemptsTo(
         RealizarRadicacionBasica.enPagina()
     );
-
   }
   @Entonces("se valida que complete la radicacion")
   public void seValidaQueCompleteLaRadicacion() {
-
+    OnStage.theActorInTheSpotlight().should(
+        seeThat(ValidarEstadoTransacionFabricaDeCredito.esCorrecto())
+    );
   }
 
 
