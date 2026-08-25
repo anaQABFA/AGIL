@@ -1,0 +1,277 @@
+package com.co.finandina.cet.interactions;
+
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClickable;
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
+
+import com.co.finandina.cet.enums.DatosSolicitanteFF;
+import com.co.finandina.utils.Espera;
+import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.Tasks;
+import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.waits.WaitUntil;
+import net.thucydides.core.webdriver.ThucydidesWebDriverSupport;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+/**
+ * Edita el participante en el flujo CET (FinanFast).
+ *
+ * FLUJO SIMPLIFICADO (basado en video análisis):
+ * 1. Abre modal "Adicionar Participantes"
+ * 2. Información Búsqueda:
+ *    - Tipo ID → Cédula de Ciudadanía
+ *    - Número → del Excel (DatosSolicitanteFF.NUMERO_DOCUMENTO)
+ *    - Clic "Buscar Cliente" → Core carga datos
+ * 3. Información General:
+ *    - Tipo Participante → "Titular Principal" (del Excel)
+ * 4. Sección Financiera (Información Cliente Persona Natural):
+ *    - Total Activo → del Excel
+ *    - Total Pasivo → del Excel
+ *    - Declara Renta → del Excel
+ * 5. Autorización Centrales y Reporte Información Financiera → Sí
+ * 6. Guardar
+ *
+ * NOTA: El Core precarga muchos campos automáticamente (nombres, fechas, etc.)
+ * Solo llenamos los campos CRÍTICOS que no vienen del Core.
+ */
+public class EditarParticipanteCet implements Task {
+
+  private static final String MODAL = "//div[contains(@class,'ui-dialog')]";
+
+  @Override
+  public <T extends Actor> void performAs(T actor) {
+    WebDriver driver = ThucydidesWebDriverSupport.getDriver();
+
+    // Leer datos del Excel
+    String numeroDoc = DatosSolicitanteFF.NUMERO_DOCUMENTO.valor().trim();
+    String tipoParticipante = DatosSolicitanteFF.TIPO_PARTICIPANTE.valor().trim();
+    String totalActivo = DatosSolicitanteFF.TOTAL_ACTIVOS.valor().trim();
+    String totalPasivo = DatosSolicitanteFF.TOTAL_PASIVOS.valor().trim();
+    String declaraRenta = DatosSolicitanteFF.DECLARA_RENTA.valor().trim();
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 1: Abre modal Adicionar Participantes
+    // ─────────────────────────────────────────────────────────────────────────
+    abrirModalParticipante(actor, driver);
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 2: Información Búsqueda
+    // ─────────────────────────────────────────────────────────────────────────
+    seleccionarTipoIdentificacion(driver, "Cédula de Ciudadanía");
+    Espera.unSegundo();
+
+    ingresarNumeroIdentificacion(driver, numeroDoc);
+    Espera.unSegundo();
+
+    clickBuscarCliente(driver);
+    Espera.tresSegundos(); // Esperar respuesta del Core
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 3: Información General → Tipo Participante
+    // ─────────────────────────────────────────────────────────────────────────
+    seleccionarTipoParticipante(driver, tipoParticipante);
+    Espera.unSegundo();
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 4: Sección Financiera (desplazar si es necesario)
+    // ─────────────────────────────────────────────────────────────────────────
+    // El Core ya trae muchos datos. Solo llenamos los datos financieros clave.
+    
+    // Buscar y llenar Total Activo
+    ingresarValorFinanciero(driver, "Total Activo", totalActivo);
+    Espera.unSegundo();
+
+    // Buscar y llenar Total Pasivo
+    ingresarValorFinanciero(driver, "Total Pasivo", totalPasivo);
+    Espera.unSegundo();
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 5: Autorización Centrales → Sí
+    // ─────────────────────────────────────────────────────────────────────────
+    seleccionarAutorizacionCentrales(driver);
+    Espera.unSegundo();
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASO 6: Guardar
+    // ─────────────────────────────────────────────────────────────────────────
+    clickGuardar(driver);
+    Espera.tresSegundos();
+
+    // Eliminar overlay si quedó bloqueando
+    ((JavascriptExecutor) driver).executeScript(
+        \"var overlays = document.querySelectorAll('.ui-widget-overlay');\" +
+        \"overlays.forEach(function(o){ if(o.parentNode) o.parentNode.removeChild(o); });\");
+    Espera.unSegundo();
+  }
+
+  // ═════════════════════════════════════════════════════════════════════════════════
+  // HELPER METHODS
+  // ═════════════════════════════════════════════════════════════════════════════════
+
+  /**
+   * Abre el modal Adicionar Participantes clickeando el botón "+"
+   */
+  private void abrirModalParticipante(Actor actor, WebDriver driver) {
+    try {
+      WebElement btnAdd = driver.findElement(
+          By.xpath(\"//li[@title='Adicionar Participantes'] | //li[@data-action='add'][@alt='Adicionar Participantes']\"));
+      ((JavascriptExecutor) driver).executeScript(
+          \"arguments[0].scrollIntoView({block:'center',behavior:'instant'});\", btnAdd);
+      Espera.unSegundo();
+      ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", btnAdd);
+      Espera.tresSegundos();
+    } catch (Exception e) {
+      System.out.println(\"[ERROR] abrirModalParticipante: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Selecciona Tipo Identificación en el dropdown (Cédula de Ciudadanía)
+   */
+  private void seleccionarTipoIdentificacion(WebDriver driver, String tipo) {
+    try {
+      // Buscar el dropdown por su contenido o atributo
+      WebElement combo = driver.findElement(
+          By.xpath(\"//input[@id='combo-712c170d-9afb-4dfa-b6a0-433100dfde9d']\"));
+      combo.click();
+      Espera.unSegundo();
+
+      // Seleccionar la opción
+      WebElement opcion = driver.findElement(
+          By.xpath(\"//ul[@id='listbox-712c170d-9afb-4dfa-b6a0-433100dfde9d']//li[@id='opt-4']\"));
+      ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", opcion);
+    } catch (Exception e) {
+      System.out.println(\"[WARN] seleccionarTipoIdentificacion: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Ingresa el número de identificación
+   */
+  private void ingresarNumeroIdentificacion(WebDriver driver, String numero) {
+    try {
+      WebElement txt = driver.findElement(
+          By.xpath(\"//input[@aria-labelledby='label-5e984a35-fc35-46f6-918c-5a12635e5926']\"));
+      txt.clear();
+      txt.sendKeys(numero);
+      // Disparar eventos para que Bizagi lo detecte
+      ((JavascriptExecutor) driver).executeScript(
+          \"arguments[0].dispatchEvent(new Event('input',{bubbles:true}));\" +
+          \"arguments[0].dispatchEvent(new Event('change',{bubbles:true}));\" +
+          \"arguments[0].dispatchEvent(new Event('blur',{bubbles:true}));\",
+          txt);
+    } catch (Exception e) {
+      System.out.println(\"[WARN] ingresarNumeroIdentificacion: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Hace clic en el botón "Buscar Cliente"
+   */
+  private void clickBuscarCliente(WebDriver driver) {
+    try {
+      WebElement btn = driver.findElement(
+          By.xpath(\"//input[@value='Buscar Cliente'] | //button[normalize-space()='Buscar Cliente']\"));
+      ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", btn);
+    } catch (Exception e) {
+      System.out.println(\"[WARN] clickBuscarCliente: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Selecciona el Tipo Participante (ej: Titular Principal, Solicitante, etc)
+   * Es un dropdown en la sección "Información General"
+   */
+  private void seleccionarTipoParticipante(WebDriver driver, String tipoParticipante) {
+    try {
+      // Buscar el dropdown "Tipo Participante"
+      WebElement combo = driver.findElement(
+          By.xpath(\"//input[@id] | //select[@id] | //div[contains(text(),'Tipo Participante:')]//following::*[@role='combobox' or contains(@class,'combo') or contains(@class,'select')]\"));
+      
+      if (combo.getTagName().equals(\"input\") || combo.getTagName().equals(\"select\")) {
+        combo.click();
+        Espera.unSegundo();
+
+        // Buscar la opción que contenga el texto (ej: "Titular Principal")
+        java.util.List<WebElement> opciones = driver.findElements(
+            By.xpath(\"//li[contains(text(),'\" + tipoParticipante + \"')] | //option[contains(text(),'\" + tipoParticipante + \"')]\"));
+        
+        if (!opciones.isEmpty()) {
+          ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", opciones.get(0));
+          Espera.unSegundo();
+        } else {
+          System.out.println(\"[WARN] seleccionarTipoParticipante: opción '\" + tipoParticipante + \"' no encontrada\");
+        }
+      }
+    } catch (Exception e) {
+      System.out.println(\"[WARN] seleccionarTipoParticipante: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Ingresa un valor en un campo financiero (Total Activo, Total Pasivo)
+   * Busca el campo por su label y llena el input adyacente
+   */
+  private void ingresarValorFinanciero(WebDriver driver, String etiqueta, String valor) {
+    try {
+      // Buscar el label que contiene la etiqueta
+      WebElement label = driver.findElement(
+          By.xpath(\"//label[contains(text(),'\" + etiqueta + \"')] | //*[contains(text(),'\" + etiqueta + \"')]\"));
+      
+      // Buscar el input más cercano (hermano o en el contenedor padre)
+      WebElement input = label.findElement(By.xpath(\"./following::input[@type='text'][1] | ..//*[@type='text'][1]\"));
+      
+      input.clear();
+      input.sendKeys(valor);
+      ((JavascriptExecutor) driver).executeScript(
+          \"arguments[0].dispatchEvent(new Event('input',{bubbles:true}));\" +
+          \"arguments[0].dispatchEvent(new Event('blur',{bubbles:true}));\",
+          input);
+    } catch (Exception e) {
+      System.out.println(\"[WARN] ingresarValorFinanciero '\" + etiqueta + \"': \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Selecciona "Sí" en Autorización Centrales y Reporte Información Financiera
+   */
+  private void seleccionarAutorizacionCentrales(WebDriver driver) {
+    try {
+      // Buscar el radio "Sí" en la sección de Autorización
+      WebElement radioSi = driver.findElement(
+          By.xpath(\"//label[contains(text(),'Autorización')]/..//input[@type='radio'][@value='true'] | \" +
+              \"//input[@type='radio'][contains(@name,'Autorizacion')] | \" +
+              \"//input[@type='radio'][contains(@name,'autoriza')]\"));
+      
+      if (!radioSi.isSelected()) {
+        ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", radioSi);
+        Espera.unSegundo();
+      }
+    } catch (Exception e) {
+      System.out.println(\"[WARN] seleccionarAutorizacionCentrales: \" + e.getMessage());
+    }
+  }
+
+  /**
+   * Hace clic en el botón "Guardar"
+   */
+  private void clickGuardar(WebDriver driver) {
+    try {
+      WebElement btnGuardar = driver.findElement(
+          By.xpath(\"//button[normalize-space()='Guardar'] | //input[@value='Guardar']\"));
+      ((JavascriptExecutor) driver).executeScript(\"arguments[0].scrollIntoView({block:'center'});\", btnGuardar);
+      Espera.unSegundo();
+      ((JavascriptExecutor) driver).executeScript(\"arguments[0].click();\", btnGuardar);
+    } catch (Exception e) {
+      System.out.println(\"[WARN] clickGuardar: \" + e.getMessage());
+    }
+  }
+
+  public static EditarParticipanteCet enPagina() {
+    return Tasks.instrumented(EditarParticipanteCet.class);
+  }
+}

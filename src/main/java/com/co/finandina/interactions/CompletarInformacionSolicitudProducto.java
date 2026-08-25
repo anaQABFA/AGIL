@@ -5,6 +5,7 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 import com.co.finandina.userinterfaces.MenuEditarSolicitante;
 import com.co.finandina.userinterfaces.PaginaBandejaEntrada;
 import com.co.finandina.userinterfaces.PaginaCompletarInformacionSolicitud;
+import com.co.finandina.utils.Espera;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
@@ -21,16 +22,12 @@ public class CompletarInformacionSolicitudProducto implements Task {
         WaitUntil.the(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE, isVisible())
             .forNoMoreThan(30).seconds()
     );
-    //Se selecciona la fila para editar y se da click en editar
+    //Se selecciona la fila para editar y se da click en editar (con reintento anti-stale)
     actor.attemptsTo(
         Scroll.to(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE)
     );
-    actor.attemptsTo(
-        Click.on(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE)
-    );
-    actor.attemptsTo(
-        Click.on(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE)
-    );
+    Espera.clickFilaTablaConReintento(actor, PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE);
+    Espera.clickConReintento(actor, PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE);
 
     //Validar Se abra menu editar solicitante
     actor.attemptsTo(

@@ -32,38 +32,34 @@ public enum DatosProducto {
   private static final Map<DatosProducto, String> VALORES;
 
   static {
-    // Nombre de la hoja = nombre del enum
     String nombreHoja = DatosProducto.class.getSimpleName();
+    Map<String, String> datosCrudos;
+    try {
+      datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
+    } catch (Exception e) {
+      throw new ExceptionInInitializerError(
+          "Error al cargar la hoja '" + nombreHoja + "' del Excel: " + e.getMessage()
+      );
+    }
 
-    // Leemos la hoja del Excel y obtenemos <variable, valor>
-    Map<String, String> datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
-
-    Map<DatosProducto, String> temporal =
-        new EnumMap<>(DatosProducto.class);
-
+    Map<DatosProducto, String> temporal = new EnumMap<>(DatosProducto.class);
     for (DatosProducto dato : values()) {
       String valor = datosCrudos.get(dato.clave);
       if (valor == null) {
-        throw new IllegalStateException(
-            "No se encontró valor para la clave '" + dato.clave +
-                "' en la hoja '" + nombreHoja + "' del archivo Excel"
+        throw new ExceptionInInitializerError(
+            "No se encontró la clave '" + dato.clave
+                + "' en la hoja '" + nombreHoja + "'. "
+                + "Claves disponibles en el Excel: " + datosCrudos.keySet()
         );
       }
       temporal.put(dato, valor);
     }
-
     VALORES = Collections.unmodifiableMap(temporal);
   }
 
-  DatosProducto(String clave) {
-    this.clave = clave;
-  }
+  DatosProducto(String clave) { this.clave = clave; }
 
-  public String getClave() {
-    return clave;
-  }
+  public String getClave() { return clave; }
 
-  public String valor() {
-    return VALORES.get(this);
-  }
+  public String valor() { return VALORES.get(this); }
 }

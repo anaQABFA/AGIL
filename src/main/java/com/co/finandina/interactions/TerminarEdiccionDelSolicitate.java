@@ -97,9 +97,12 @@ public class TerminarEdiccionDelSolicitate implements Task {
     actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE, isVisible())
             .forNoMoreThan(30).seconds(),
-        Scroll.to(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE),
-        Click.on(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE),
-        Click.on(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE),
+        Scroll.to(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE)
+    );
+    // Fila y botón con reintento anti-stale (Bizagi re-renderiza tras navegación)
+    Espera.clickFilaTablaConReintento(actor, PaginaCompletarInformacionSolicitud.FILA_INFORMACION_SOLICITANTE);
+    Espera.clickConReintento(actor, PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_SOLICITANTE);
+    actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.ENCABEZADO_EDITAR_SOLICITANTES, isVisible())
             .forNoMoreThan(30).seconds(),
         Click.on(MenuEditarSolicitante.BTN_MAXIMIZAR_MENU_EDITAR_SOLICITANTE),
@@ -157,17 +160,14 @@ public class TerminarEdiccionDelSolicitate implements Task {
         Click.on(MenuEditarSolicitante.SELECTOR_ZONA_RECIDENCIAL)
     );
 
-    switch (tipoZonaResidencial) {
-      case "Rural":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_RURAL_ZONA_RECIDENCIAL)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Tipo de zona residencial no soportado para solicitante: " + tipoZonaResidencial
-        );
+    String normZona = tipoZonaResidencial.toLowerCase()
+        .replace("á","a").replace("é","e").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (normZona.equals("rural")) {
+      actor.attemptsTo(Click.on(MenuEditarSolicitante.OPCION_RURAL_ZONA_RECIDENCIAL));
+    } else {
+      throw new IllegalArgumentException(
+          "Tipo de zona residencial no soportado: '" + tipoZonaResidencial + "'. Aceptado: 'Rural'.");
     }
   }
 
@@ -202,17 +202,11 @@ public class TerminarEdiccionDelSolicitate implements Task {
         Click.on(MenuEditarSolicitante.SELECTOR_ESTRACTO_VIVIENDA)
     );
 
-    switch (estratoVivienda) {
-      case "2":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_2_ESTRACTO_VIVIENDA)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Estrato de vivienda no soportado para solicitante: " + estratoVivienda
-        );
+    if ("2".equals(estratoVivienda.trim())) {
+      actor.attemptsTo(Click.on(MenuEditarSolicitante.OPCION_2_ESTRACTO_VIVIENDA));
+    } else {
+      throw new IllegalArgumentException(
+          "Estrato de vivienda no soportado: '" + estratoVivienda + "'. Actualmente solo se soporta '2'.");
     }
   }
 
@@ -257,18 +251,14 @@ public class TerminarEdiccionDelSolicitate implements Task {
         Click.on(MenuEditarSolicitante.SELECTOR_TIPO_CONTRIBUYENTE)
     );
 
-    switch (tipoContribuyente) {
-      case "Regimen Comun":
-      case "Régimen Común":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_REGIMEN_COMUN_TIPO_CONTRIBUYENTE)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Tipo contribuyente no soportado para solicitante: " + tipoContribuyente
-        );
+    String normContr = tipoContribuyente.toLowerCase()
+        .replace("á","a").replace("é","e").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (normContr.contains("regimen") || normContr.contains("comun")) {
+      actor.attemptsTo(Click.on(MenuEditarSolicitante.OPCION_REGIMEN_COMUN_TIPO_CONTRIBUYENTE));
+    } else {
+      throw new IllegalArgumentException(
+          "Tipo de contribuyente no soportado: '" + tipoContribuyente + "'.");
     }
   }
 
@@ -356,8 +346,9 @@ public class TerminarEdiccionDelSolicitate implements Task {
       String telefonoReferencia,
       String ciudadReferencia
   ) {
+    Espera.clickConReintento(actor,
+        MenuEditarSolicitante.ENCABEZADO_CATEGORIA_RELACION_PATRIMONIAL_Y_REFERENCIAS_EDITAR_SOLICITANTE);
     actor.attemptsTo(
-        Click.on(MenuEditarSolicitante.ENCABEZADO_CATEGORIA_RELACION_PATRIMONIAL_Y_REFERENCIAS_EDITAR_SOLICITANTE),
         WaitUntil.the(MenuEditarSolicitante.BTN_ADICIONAR_REFERENCIAS, isClickable())
             .forNoMoreThan(30).seconds()
     );
@@ -392,10 +383,17 @@ public class TerminarEdiccionDelSolicitate implements Task {
       String telefonoReferencia,
       String ciudadReferencia
   ) {
+    // Esperar y hacer clic con reintento — Bizagi re-renderiza la lista tras cada guardado
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.BTN_ADICIONAR_REFERENCIAS, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarSolicitante.BTN_ADICIONAR_REFERENCIAS)
+            .forNoMoreThan(30).seconds()
+    );
+    Espera.clickConReintento(actor, MenuEditarSolicitante.BTN_ADICIONAR_REFERENCIAS);
+
+    // Esperar explícitamente a que el formulario de referencia sea visible antes de llenarlo
+    actor.attemptsTo(
+        WaitUntil.the(MenuEditarSolicitante.SELECTOR_TIPO_REFERENCIA, isClickable())
+            .forNoMoreThan(30).seconds()
     );
 
     seleccionarTipoReferencia(actor, tipoReferencia);
@@ -405,31 +403,29 @@ public class TerminarEdiccionDelSolicitate implements Task {
     ingresarTelefonoReferencia(actor, telefonoReferencia);
     ingresarCiudadReferencia(actor, ciudadReferencia);
 
+    // Guardar con reintento y esperar que el DOM se estabilice antes de la próxima referencia
+    Espera.clickConReintento(actor, MenuEditarSolicitante.BTN_GUARDAR_REFERENCIA);
     actor.attemptsTo(
-        Click.on(MenuEditarSolicitante.BTN_GUARDAR_REFERENCIA),
         WaitUntil.the(MenuEditarSolicitante.BTN_ADICIONAR_REFERENCIAS, isClickable())
             .forNoMoreThan(30).seconds()
     );
+    // Pausa para que Bizagi termine el re-render del listado de referencias
+    Espera.tresSegundos();
   }
 
   private <T extends Actor> void seleccionarTipoReferencia(T actor, String tipoReferencia) {
-    actor.attemptsTo(
-        WaitUntil.the(MenuEditarSolicitante.SELECTOR_TIPO_REFERENCIA, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarSolicitante.SELECTOR_TIPO_REFERENCIA)
-    );
+    // El selector ya debe estar visible (garantizado por el WaitUntil en agregarUnaReferencia)
+    Espera.clickConReintento(actor, MenuEditarSolicitante.SELECTOR_TIPO_REFERENCIA);
 
-    switch (tipoReferencia) {
-      case "Referencia Personal":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_REFERENCIA_PERSONAL_TIPO_REFERENCIA)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Tipo de referencia no soportado para solicitante: " + tipoReferencia
-        );
+    String norm = tipoReferencia.toLowerCase()
+        .replace("é","e").replace("á","a").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (norm.contains("personal")) {
+      Espera.clickConReintento(actor, MenuEditarSolicitante.OPCION_REFERENCIA_PERSONAL_TIPO_REFERENCIA);
+    } else {
+      throw new IllegalArgumentException(
+          "Tipo de referencia no soportado: '" + tipoReferencia + "'. Aceptado: 'Referencia Personal'."
+      );
     }
   }
 
@@ -438,7 +434,16 @@ public class TerminarEdiccionDelSolicitate implements Task {
         WaitUntil.the(MenuEditarSolicitante.TXT_NOMBRE_REFERENCIA, isClickable())
             .forNoMoreThan(30).seconds()
     );
-    MenuEditarSolicitante.TXT_NOMBRE_REFERENCIA.resolveFor(actor).clear();
+    // Re-resolver antes de clear para evitar stale tras abrir el formulario
+    for (int i = 0; i < 3; i++) {
+      try {
+        MenuEditarSolicitante.TXT_NOMBRE_REFERENCIA.resolveFor(actor).clear();
+        break;
+      } catch (org.openqa.selenium.StaleElementReferenceException e) {
+        if (i == 2) throw e;
+        try { Thread.sleep(500); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+      }
+    }
     actor.attemptsTo(
         Enter.theValue(nombreReferencia)
             .into(MenuEditarSolicitante.TXT_NOMBRE_REFERENCIA)
@@ -448,22 +453,19 @@ public class TerminarEdiccionDelSolicitate implements Task {
   private <T extends Actor> void seleccionarRelacionFilial(T actor, String relacionFilial) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarSolicitante.SELECTOR_RELACION_FILIAL, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarSolicitante.SELECTOR_RELACION_FILIAL)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarSolicitante.SELECTOR_RELACION_FILIAL);
 
-    switch (relacionFilial) {
-      case "Tio/a":
-      case "Tío/a":
-        actor.attemptsTo(
-            Click.on(MenuEditarSolicitante.OPCION_TIO_RELACION_FILIAL)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Relación filial no soportada para solicitante: " + relacionFilial
-        );
+    String norm = relacionFilial.toLowerCase()
+        .replace("é","e").replace("á","a").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (norm.contains("tio") || norm.contains("tía") || norm.contains("tia")) {
+      Espera.clickConReintento(actor, MenuEditarSolicitante.OPCION_TIO_RELACION_FILIAL);
+    } else {
+      throw new IllegalArgumentException(
+          "Relación filial no soportada: '" + relacionFilial + "'. Aceptada: 'Tío/a'."
+      );
     }
   }
 

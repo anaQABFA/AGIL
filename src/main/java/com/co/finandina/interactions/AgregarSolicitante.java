@@ -26,31 +26,25 @@ public class AgregarSolicitante implements Task {
 
   @Override
   public <T extends Actor> void performAs(T actor) {
-    String tipoDocumento = DatosSolicitante.TIPO_DOCUMENTO.valor().trim();
-    String numeroDocumento = DatosSolicitante.NUMERO_DOCUMENTO.valor().trim();
-    String primerApellido = DatosSolicitante.PRIMER_APELLIDO.valor().trim();
-    String actividadEconomica = DatosSolicitante.ACTIVIDAD_ECONOMICA.valor().trim();
-    String telefono = DatosSolicitante.TELEFONO.valor().trim();
-    String correoElectronico = DatosSolicitante.CORREO_ELECTRONICO.valor().trim();
-    String ingresosBasicos = DatosSolicitante.INGRESOS_BASICOS.valor().trim();
-    String fechaNacimiento = DatosSolicitante.FECHA_NACIMIENTO.valor().trim();
-    String fechaExpedicion = DatosSolicitante.FECHA_EXPEDICION.valor().trim();
+    String tipoDocumento       = DatosSolicitante.TIPO_DOCUMENTO.valor().trim();
+    String numeroDocumento     = DatosSolicitante.NUMERO_DOCUMENTO.valor().trim();
+    String primerApellido      = DatosSolicitante.PRIMER_APELLIDO.valor().trim();
+    String actividadEconomica  = DatosSolicitante.ACTIVIDAD_ECONOMICA.valor().trim();
+    String telefono            = DatosSolicitante.TELEFONO.valor().trim();
+    String correoElectronico   = DatosSolicitante.CORREO_ELECTRONICO.valor().trim();
+    String ingresosBasicos     = DatosSolicitante.INGRESOS_BASICOS.valor().trim();
+    String fechaNacimiento     = DatosSolicitante.FECHA_NACIMIENTO.valor().trim();
+    String fechaExpedicion     = DatosSolicitante.FECHA_EXPEDICION.valor().trim();
 
     abrirMenuSolicitante(actor);
-    //Seleccionar no en soporte digital
-    actor.attemptsTo(
-        Click.on(MenuAgregarSolicitante.RADIOBUTTON_NO_SOPORTE_DIGITAL_SOLICITANTE)
-    );
+    actor.attemptsTo(Click.on(MenuAgregarSolicitante.RADIOBUTTON_NO_SOPORTE_DIGITAL_SOLICITANTE));
 
     seleccionarTipoDocumento(actor, tipoDocumento);
-    ingresarDatosBasicos(actor, numeroDocumento, primerApellido, telefono, correoElectronico,
-        ingresosBasicos, fechaNacimiento, fechaExpedicion);
+    ingresarDatosBasicos(actor, numeroDocumento, primerApellido, telefono,
+        correoElectronico, ingresosBasicos, fechaNacimiento, fechaExpedicion);
     seleccionarActividadEconomica(actor, actividadEconomica);
     cargarSoporteConsultaRiesgo(actor);
-
-    // Guardar el solicitante y validar boton editar
     guardarSolicitanteYValidarBotonEditar(actor);
-
   }
 
   private <T extends Actor> void abrirMenuSolicitante(T actor) {
@@ -63,55 +57,38 @@ public class AgregarSolicitante implements Task {
     );
   }
 
-
   private <T extends Actor> void seleccionarTipoDocumento(T actor, String tipoDocumento) {
-    actor.attemptsTo(
-        Click.on(MenuAgregarSolicitante.SELECT_SOLICITANTE_TIPO_DOCUMENTO)
-    );
+    Espera.esperarElementoEstable(actor, MenuAgregarSolicitante.SELECT_SOLICITANTE_TIPO_DOCUMENTO, 15);
+    Espera.clickConReintento(actor, MenuAgregarSolicitante.SELECT_SOLICITANTE_TIPO_DOCUMENTO);
 
-    switch (tipoDocumento) {
-      case "Cédula de Ciudadanía":
-        actor.attemptsTo(
-            Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_TIPO_DOCUMENTO_CC)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Tipo de documento no soportado para solicitante: " + tipoDocumento
-        );
+    String norm = normalizar(tipoDocumento);
+    if (norm.contains("cedula") || norm.contains("cc") || norm.contains("ciudadania")) {
+      actor.attemptsTo(Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_TIPO_DOCUMENTO_CC));
+    } else {
+      throw new IllegalArgumentException(
+          "Tipo de documento no soportado: '" + tipoDocumento + "'. "
+              + "Aceptados: 'Cédula de Ciudadanía', 'CC'."
+      );
     }
   }
 
   private <T extends Actor> void seleccionarActividadEconomica(T actor, String actividadEconomica) {
-    actor.attemptsTo(
-        Click.on(MenuAgregarSolicitante.SELECT_SOLICITANTE_ACTIVIDAD_ECONOMICA)
-    );
+    Espera.esperarElementoEstable(actor, MenuAgregarSolicitante.SELECT_SOLICITANTE_ACTIVIDAD_ECONOMICA, 15);
+    Espera.clickConReintento(actor, MenuAgregarSolicitante.SELECT_SOLICITANTE_ACTIVIDAD_ECONOMICA);
 
-    switch (actividadEconomica) {
-      case "Empleado":
-        actor.attemptsTo(
-            Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_ACTIVIDAD_ECONOMICA_EMPLEADO)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Actividad económica no soportada para solicitante: " + actividadEconomica
-        );
+    String norm = normalizar(actividadEconomica);
+    if (norm.equals("empleado")) {
+      actor.attemptsTo(Click.on(MenuAgregarSolicitante.OPCION_SOLICITANTE_ACTIVIDAD_ECONOMICA_EMPLEADO));
+    } else {
+      throw new IllegalArgumentException(
+          "Actividad económica no soportada: '" + actividadEconomica + "'. Aceptada: 'Empleado'."
+      );
     }
   }
 
-  private <T extends Actor> void ingresarDatosBasicos(
-      T actor,
-      String numeroDocumento,
-      String primerApellido,
-      String telefono,
-      String correoElectronico,
-      String ingresosBasicos,
-      String fechaNacimiento,
-      String fechaExpedicion
-  ) {
+  private <T extends Actor> void ingresarDatosBasicos(T actor, String numeroDocumento,
+      String primerApellido, String telefono, String correoElectronico,
+      String ingresosBasicos, String fechaNacimiento, String fechaExpedicion) {
     Espera.unSegundo();
     actor.attemptsTo(
         WaitUntil.the(MenuAgregarSolicitante.TXT_SOLICITANTE_NUMERO_DOCUMENTO, isClickable())
@@ -121,25 +98,17 @@ public class AgregarSolicitante implements Task {
         Enter.theValue(telefono).into(MenuAgregarSolicitante.TXT_SOLICITANTE_TELEFONO),
         Enter.theValue(correoElectronico).into(MenuAgregarSolicitante.TXT_SOLICITANTE_CORREO_ELECTRONICO),
         Enter.theValue(ingresosBasicos).into(MenuAgregarSolicitante.TXT_SOLICITANTE_INGRESOS_BASICOS),
-
         Enter.theValue(fechaNacimiento).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
         Enter.keyValues(Keys.TAB).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_NACIMIENTO),
-
         Enter.theValue(fechaExpedicion).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_EXPEDICION),
         Enter.keyValues(Keys.TAB).into(MenuAgregarSolicitante.TXT_SOLICITANTE_FECHA_EXPEDICION)
     );
   }
 
   private <T extends Actor> void cargarSoporteConsultaRiesgo(T actor) {
-    String rutaArchivo = Paths.get("src", "test", "resources", "data", "Dummy.pdf")
-        .toAbsolutePath()
-        .toString();
-
+    String rutaArchivo = resolverRutaArchivo("Dummy.pdf");
     actor.attemptsTo(
-        Scroll.to(MenuAgregarSolicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO)
-    );
-
-    actor.attemptsTo(
+        Scroll.to(MenuAgregarSolicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO),
         Click.on(MenuAgregarSolicitante.BTN_SOLICITANTE_SUBIR_SOPORTE_CONSULTA_RIESGO),
         WaitUntil.the(MenuAgregarSolicitante.BTN_SUBIR_SOPORTE_CONSULTA_RIESGO, isVisible())
             .forNoMoreThan(30).seconds(),
@@ -149,9 +118,7 @@ public class AgregarSolicitante implements Task {
   }
 
   private <T extends Actor> void guardarSolicitanteYValidarBotonEditar(T actor) {
-    actor.attemptsTo(
-        Click.on(MenuAgregarSolicitante.BTN_GUARDAR_SOLICITANTE)
-    );
+    Espera.clickConReintento(actor, MenuAgregarSolicitante.BTN_GUARDAR_SOLICITANTE);
 
     try {
       actor.attemptsTo(
@@ -160,26 +127,44 @@ public class AgregarSolicitante implements Task {
       );
     } catch (Exception e) {
       throw new SolicitanteNoDisponibleException(
-          "Después de agregar el Solicitante no apareció el boton para editar el solicitante. "
-              + "La automatización se da por terminada debido a un posible error de entorno o de aplicación.",
+          "Después de guardar el solicitante no apareció el botón de editar. "
+              + "Posible error de entorno.",
           e
       );
     }
 
-    //Click en boton siguiente
     actor.attemptsTo(
-        Click.on(PaginaNuevoCasoSolicitudCredito.BTN_SIGUIENTE)
-    );
-    //Esperar aparesca encabezado informacion general
-    actor.attemptsTo(
+        Click.on(PaginaNuevoCasoSolicitudCredito.BTN_SIGUIENTE),
         WaitUntil.the(PaginaNuevoCasoSolicitudCredito.ENCABEZADO_MENU_INFORMACION_GENERAL, isVisible())
             .forNoMoreThan(30).seconds()
     );
 
-    //Guardar numero de la solicitud
-    String numeroSolicitud = PaginaNuevoCasoSolicitudCredito.TXT_NUMERO_SOLICITUD.resolveFor(actor).getText();
+    // Guardar número de solicitud en sesión con reintento anti-stale
+    String numeroSolicitud = Espera.obtenerTextoConReintento(
+        actor, PaginaNuevoCasoSolicitudCredito.TXT_NUMERO_SOLICITUD
+    );
     Serenity.setSessionVariable(VariablesDeSesion.NUMERO_SOLICITUD.getTexto()).to(numeroSolicitud);
+  }
 
+  /** Resuelve la ruta del Dummy.pdf primero desde el classpath, luego relativa al proyecto. */
+  static String resolverRutaArchivo(String nombreArchivo) {
+    // Opción 1: classpath (empaquetado en test-resources)
+    java.net.URL url = AgregarSolicitante.class.getClassLoader()
+        .getResource("data/" + nombreArchivo);
+    if (url != null) {
+      try { return java.nio.file.Paths.get(url.toURI()).toAbsolutePath().toString(); }
+      catch (Exception ignored) {}
+    }
+    // Opción 2: ruta relativa al CWD (compatibilidad con ejecución directa en IntelliJ)
+    return Paths.get("src", "test", "resources", "data", nombreArchivo)
+        .toAbsolutePath().toString();
+  }
+
+  private String normalizar(String valor) {
+    if (valor == null) return "";
+    return valor.toLowerCase()
+        .replace("é", "e").replace("á", "a").replace("ó", "o")
+        .replace("í", "i").replace("ú", "u").trim();
   }
 
   public static AgregarSolicitante enPagina() {

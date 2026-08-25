@@ -4,37 +4,36 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClic
 
 import com.co.finandina.userinterfaces.MenuEditarSolicitante;
 import com.co.finandina.utils.Espera;
+import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.waits.WaitUntil;
+import org.openqa.selenium.StaleElementReferenceException;
 
 public class GenerarDocumentosYValidar implements Task {
 
+  private static final long TIMEOUT_GENERACION_MS = 60_000;
+
   @Override
   public <T extends Actor> void performAs(T actor) {
-    // Generar documentos
     darClickATodosLosBotonesGenerarDocumentos(actor);
 
-    long tiempoInicio = System.currentTimeMillis();
-    long tiempoMaximoEspera = 60 * 1000; // 1 minuto
-
-    // Validar que los documentos se generen
-    while (System.currentTimeMillis() - tiempoInicio < tiempoMaximoEspera) {
-      boolean alMenosUnDocumentoVisible = MenuEditarSolicitante.DOCUMENTOS_GENERADOS
-          .resolveAllFor(actor)
-          .stream()
-          .anyMatch(elemento -> elemento.isVisible());
-
-      if (alMenosUnDocumentoVisible) {
-        return;
+    long inicio = System.currentTimeMillis();
+    while (System.currentTimeMillis() - inicio < TIMEOUT_GENERACION_MS) {
+      try {
+        boolean visible = MenuEditarSolicitante.DOCUMENTOS_GENERADOS
+            .resolveAllFor(actor)
+            .stream()
+            .anyMatch(WebElementFacade::isVisible);
+        if (visible) return;
+      } catch (StaleElementReferenceException ignored) {
+        // DOM actualizándose, re-intentar
       }
-
       Espera.unSegundo();
     }
-
     throw new IllegalStateException(
-        "No se generaron documentos visibles después de hacer click en 'Generar documentos'."
+        "No se generaron documentos visibles después de " + (TIMEOUT_GENERACION_MS / 1000) + " segundos."
     );
   }
 
@@ -44,22 +43,25 @@ public class GenerarDocumentosYValidar implements Task {
             .forNoMoreThan(30).seconds()
     );
 
-    int cantidadBotones = MenuEditarSolicitante.BTN_GENERAR_DOCUMENTOS
-        .resolveAllFor(actor)
-        .size();
-
-    if (cantidadBotones == 0) {
-      throw new IllegalStateException(
-          "No se encontraron botones 'Generar documentos' para ejecutar la acción."
-      );
+    int cantidad = MenuEditarSolicitante.BTN_GENERAR_DOCUMENTOS.resolveAllFor(actor).size();
+    if (cantidad == 0) {
+      throw new IllegalStateException("No se encontraron botones 'Generar documentos'.");
     }
 
-    for (int i = 0; i < cantidadBotones; i++) {
-      var botonesGenerar = MenuEditarSolicitante.BTN_GENERAR_DOCUMENTOS.resolveAllFor(actor);
-      var boton = botonesGenerar.get(i);
-
+    for (int i = 0; i < cantidad; i++) {
+      // Re-resolver en cada iteración para evitar StaleElementReferenceException
+      var botones = MenuEditarSolicitante.BTN_GENERAR_DOCUMENTOS.resolveAllFor(actor);
+      if (i >= botones.size()) break;
+      var boton = botones.get(i);
       if (boton.isVisible() && boton.isClickable()) {
-        boton.click();
+        try {
+          boton.click();
+        } catch (StaleElementReferenceException e) {
+          // Reintentar una vez
+          MenuEditarSolicitante.BTN_GENERAR_DOCUMENTOS.resolveAllFor(actor)
+              .stream().filter(b -> b.isVisible() && b.isClickable())
+              .findFirst().ifPresent(WebElementFacade::click);
+        }
       }
     }
   }

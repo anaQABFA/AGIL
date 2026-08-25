@@ -43,7 +43,7 @@ public class EsperarProcesamientoActividadesTrasCompletarInformacionAdicional im
     }
 
     // Esperar aparezca el encabezado de informacion basica
-    Espera.diezSegundos();
+    Espera.tresSegundos(); // Reducido de 10s a 3s
     actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.ENCABEZADO_INFORMACION_BASICA, isVisible())
             .forNoMoreThan(300).seconds()

@@ -7,6 +7,7 @@ import com.co.finandina.interactions.CompletarInformacionSolicitudProducto;
 import com.co.finandina.interactions.CrearNuevaSolicitudDeCredito;
 import com.co.finandina.interactions.EsperarProcesamientoActividadesTrasCompletarInformacionAdicional;
 import com.co.finandina.interactions.IrACompletarInformacionBandejaEntrada;
+import com.co.finandina.interactions.ReasignarYAbrirAnalizarSolicitud;
 import com.co.finandina.interactions.TerminarEdiccionDelProducto;
 import com.co.finandina.interactions.TerminarEdiccionDelSolicitate;
 import com.co.finandina.userinterfaces.PaginaCompletarInformacionSolicitud;
@@ -19,45 +20,48 @@ public class RealizarRadicacionBasica implements Task {
 
   @Override
   public <T extends Actor> void performAs(T actor) {
-    //Ir a crear nueva solicitud de credito
+
+    // 1. Ir a crear nueva solicitud de crédito
     actor.attemptsTo(CrearNuevaSolicitudDeCredito.enPagina());
 
-    //Agregar producto
+    // 2. Agregar producto
     actor.attemptsTo(AgregarProducto.enPagina());
 
-    //agregar solicitante(Cliente-Vehiculo)
+    // 3. Agregar solicitante (Cliente-Vehículo)
     actor.attemptsTo(AgregarSolicitante.enPagina());
 
-    //Ir a bandeja de entrada a editar solicitantes
+    // 4. Ir a bandeja de entrada a completar información solicitud
     actor.attemptsTo(IrACompletarInformacionBandejaEntrada.complementarInformacionSolicitud());
 
-    //Completar informacion solicitud editar solicitante
+    // 5. Completar información solicitud (editar solicitante)
     actor.attemptsTo(CompletarInformacionSolicitudProducto.enPagina());
 
-    //dar siguiente y esperar que se procesen las actividades
+    // 6. Dar siguiente y esperar procesamiento de actividades
     actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.conConfirmacion());
 
-    //Terminar de editar Solicitante(Informacion Basica, Informacion de contacto y estado de solud) y generar Documento
+    // 7. Terminar edición Solicitante (Información Básica, Contacto) y generar Documento
     actor.attemptsTo(TerminarEdiccionDelSolicitate.enPagina());
 
-    //Terminar de editar producto y generar documento
+    // 8. Terminar edición Producto y generar Documento
     actor.attemptsTo(TerminarEdiccionDelProducto.enPagina());
 
-    //Dar sigueinte y esperar que se procesen las actividades
+    // 9. Dar siguiente y esperar procesamiento de actividades
     actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.conConfirmacion());
 
-    //llenar trazabilidad y dar siguiente esperando procesamiento de actividades
+    // 10. Llenar trazabilidad y dar siguiente esperando procesamiento
     actor.attemptsTo(
-        Enter.theValue("ok")
-            .into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
+        Enter.theValue("ok").into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
     );
     actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.conConfirmacion());
 
-    //cargar archivo y llenar observacion en el submenu de documentos
+    // 11. Cargar documentos y llenar observación
     actor.attemptsTo(CargarDocumentos.enPagina());
 
-    //Validar fin del proceso
+    // 12. Esperar fin del procesamiento (sin confirmación)
     actor.attemptsTo(EsperarProcesamientoActividadesTrasCompletarInformacionAdicional.sinConfirmacion());
+
+    // 13. Reasignar actividad "Analizar Solicitud" al usuario qs_qa y abrir la actividad
+    actor.attemptsTo(ReasignarYAbrirAnalizarSolicitud.enPagina());
   }
 
   public static RealizarRadicacionBasica enPagina() {

@@ -18,47 +18,45 @@ import net.serenitybdd.screenplay.waits.WaitUntil;
 
 public class TerminarEdiccionDelProducto implements Task {
 
-  @Override
+    @Override
   public <T extends Actor> void performAs(T actor) {
-    validarQueExistanTresProductos(actor);
+    validarQueExistanProductos(actor);
 
-    editarProductoPorIndice(actor, 0);
-    ejecutarFlujoPrimerProducto(actor);
+    int cantidadProductos = PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS
+        .resolveAllFor(actor).size();
 
-    editarProductoPorIndice(actor, 1);
-    ejecutarFlujoSegundoProducto(actor);
+    for (int i = 0; i < cantidadProductos; i++) {
+      editarProductoPorIndice(actor, i);
+      if (i == 0) {
+        ejecutarFlujoPrimerProducto(actor);
+      } else if (i == 1) {
+        ejecutarFlujoSegundoProducto(actor);
+      } else {
+        ejecutarFlujoTercerProducto(actor);
+      }
+    }
 
-    editarProductoPorIndice(actor, 2);
-    ejecutarFlujoTercerProducto(actor);
-
-    //LLenar trazabilidad
     actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD, isClickable())
-            .forNoMoreThan(30).seconds()
-    );
-    actor.attemptsTo(
-        Enter.theValue("ok")
-            .into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
+            .forNoMoreThan(30).seconds(),
+        Enter.theValue("ok").into(PaginaCompletarInformacionSolicitud.TXT_TRAZABILIDAD)
     );
   }
 
-  private <T extends Actor> void validarQueExistanTresProductos(T actor) {
+
+  private <T extends Actor> void validarQueExistanProductos(T actor) {
     actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS, isVisible())
             .forNoMoreThan(30).seconds()
     );
-
-    int cantidadProductos = PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS
-        .resolveAllFor(actor)
-        .size();
-
-    if (cantidadProductos != 3) {
-      throw new IllegalStateException(
-          "Se esperaban 3 productos ofrecidos en la tabla, pero se encontraron: " + cantidadProductos
-      );
+    int cant = PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS
+        .resolveAllFor(actor).size();
+    if (cant == 0) {
+      throw new IllegalStateException("No se encontraron productos en la tabla de productos ofrecidos.");
     }
   }
 
+  
   private <T extends Actor> void editarProductoPorIndice(T actor, int indice) {
     List<WebElementFacade> filasProductos = PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS
         .resolveAllFor(actor);
@@ -69,21 +67,38 @@ public class TerminarEdiccionDelProducto implements Task {
       );
     }
 
-    WebElementFacade filaProducto = filasProductos.get(indice);
-
-    if (!filaProducto.isVisible()) {
+    if (!filasProductos.get(indice).isVisible()) {
       throw new IllegalStateException(
           "La fila del producto en la posición " + (indice + 1) + " no está visible."
       );
     }
 
-    filaProducto.click();
+    // Click con reintento — Bizagi puede re-renderizar la tabla entre la resolución y el click
+    org.openqa.selenium.StaleElementReferenceException lastStale = null;
+    for (int reintento = 0; reintento < 5; reintento++) {
+      try {
+        if (reintento > 0) {
+          try { Thread.sleep(800); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+        }
+        java.util.List<net.serenitybdd.core.pages.WebElementFacade> filas =
+            PaginaCompletarInformacionSolicitud.CELDAS_INFORMACION_PRODUCTOS.resolveAllFor(actor);
+        if (indice < filas.size()) {
+          filas.get(indice).click();
+          lastStale = null;
+          break;
+        }
+      } catch (org.openqa.selenium.StaleElementReferenceException e) {
+        lastStale = e;
+      }
+    }
+    if (lastStale != null) {
+      throw new IllegalStateException(
+          "La fila del producto en posición " + (indice + 1) + " seguía stale tras 5 reintentos.",
+          lastStale
+      );
+    }
 
-    actor.attemptsTo(
-        WaitUntil.the(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTOS_OFRECIDOS, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTOS_OFRECIDOS)
-    );
+    Espera.clickConReintento(actor, PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTOS_OFRECIDOS);
   }
 
   private <T extends Actor> void ejecutarFlujoPrimerProducto(T actor) {

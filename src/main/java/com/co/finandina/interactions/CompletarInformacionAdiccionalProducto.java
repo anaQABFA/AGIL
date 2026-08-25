@@ -52,12 +52,15 @@ public class CompletarInformacionAdiccionalProducto implements Task {
   }
 
   private <T extends Actor> void irAInformacionAdiccionalProducto(T actor) {
+    // Esperar que el botón editar esté visible (confirma que la tabla cargó)
     actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTO, isVisible())
-            .forNoMoreThan(30).seconds(),
-        Click.on(PaginaCompletarInformacionSolicitud.FILA_INFORMACION_Producto),
-        Click.on(PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTO)
+            .forNoMoreThan(30).seconds()
     );
+    // La fila puede quedar stale si Bizagi re-renderizó la tabla — usar reintento
+    Espera.clickFilaTablaConReintento(actor, PaginaCompletarInformacionSolicitud.FILA_INFORMACION_Producto);
+    // El botón editar también puede quedar stale tras el click en la fila
+    Espera.clickConReintento(actor, PaginaCompletarInformacionSolicitud.BTN_EDITAR_INFORMACION_PRODUCTO);
   }
 
   private <T extends Actor> void validarMenuEditarProducto(T actor) {
@@ -172,9 +175,9 @@ public class CompletarInformacionAdiccionalProducto implements Task {
             .into(MenuEditarProducto.TXT_REFERENCIA_FACECOLDA),
         Click.on(MenuEditarProducto.BOTON_BUSCAR_REFERENCIA_FACECOLDA),
         WaitUntil.the(MenuEditarProducto.FILA_FACECFOLDA, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.FILA_FACECFOLDA)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickFilaTablaConReintento(actor, MenuEditarProducto.FILA_FACECFOLDA);
   }
 
   private <T extends Actor> void ingresarModelo(T actor, String modelo) {
@@ -196,75 +199,75 @@ public class CompletarInformacionAdiccionalProducto implements Task {
   }
 
   private <T extends Actor> void seleccionarNoVehiculoCarga(T actor) {
+    // SELECTOR_PLAN_VEHICULO puede estar stale si Bizagi recargó el formulario
+    Espera.clickConReintento(actor, MenuEditarProducto.SELECTOR_PLAN_VEHICULO);
     actor.attemptsTo(
-        Click.on(MenuEditarProducto.SELECTOR_PLAN_VEHICULO),
         WaitUntil.the(MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO);
     actor.attemptsTo(
         WaitUntil.the(MenuEditarProducto.RADIOBUTTON_NO_VEHICULO_CARGA, isVisible())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.RADIOBUTTON_NO_VEHICULO_CARGA)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.RADIOBUTTON_NO_VEHICULO_CARGA);
   }
 
   private <T extends Actor> void calcularGarantia(T actor) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarProducto.BTN_CALCULAR_GARANTIA, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.BTN_CALCULAR_GARANTIA)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.BTN_CALCULAR_GARANTIA);
   }
 
   private <T extends Actor> void seleccionarTipoLineaVehiculo(T actor, String tipoLineaVehiculo) {
     actor.attemptsTo(
         WaitUntil.the(MenuEditarProducto.SELECTOR_TIPO_LINEA_VEHICULO, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.SELECTOR_TIPO_LINEA_VEHICULO)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.SELECTOR_TIPO_LINEA_VEHICULO);
 
-    switch (tipoLineaVehiculo) {
-      case "Vehículo eléctrico":
-      case "Vehiculo electrico":
-      case "Vehículo electrico":
-        actor.attemptsTo(
-            Click.on(MenuEditarProducto.OPCION_VEHICULO_ELECTRICO_TIPO_LINEA_VEHICULO)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Tipo de línea de vehículo no soportado para producto: " + tipoLineaVehiculo
-        );
+    String norm = tipoLineaVehiculo.toLowerCase()
+        .replace("á","a").replace("é","e").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (norm.contains("vehiculo") && norm.contains("electrico")) {
+      Espera.clickConReintento(actor, MenuEditarProducto.OPCION_VEHICULO_ELECTRICO_TIPO_LINEA_VEHICULO);
+    } else {
+      throw new IllegalArgumentException(
+          "Tipo de línea de vehículo no soportado: '" + tipoLineaVehiculo
+              + "'. Aceptado: 'Vehículo eléctrico'."
+      );
     }
   }
 
   private <T extends Actor> void seleccionarPlanVehiculo(T actor, String planVehiculo) {
+    // Paso 1: abrir el selector y elegir opción vacía para refrescar el radiobutton
+    Espera.clickConReintento(actor, MenuEditarProducto.SELECTOR_PLAN_VEHICULO);
     actor.attemptsTo(
-        Click.on(MenuEditarProducto.SELECTOR_PLAN_VEHICULO),
         WaitUntil.the(MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO, isClickable())
-            .forNoMoreThan(30).seconds(),
-        Click.on(MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO)
+            .forNoMoreThan(30).seconds()
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.OPCION_VACIA_PLAN_VEHICULO);
+
+    // Paso 2: volver a abrir el selector (Bizagi re-renderiza tras seleccionar vacío)
     actor.attemptsTo(
         WaitUntil.the(MenuEditarProducto.SELECTOR_PLAN_VEHICULO, isClickable())
             .forNoMoreThan(30).seconds(),
-        Scroll.to(MenuEditarProducto.SELECTOR_PLAN_VEHICULO),
-        Click.on(MenuEditarProducto.SELECTOR_PLAN_VEHICULO)
+        Scroll.to(MenuEditarProducto.SELECTOR_PLAN_VEHICULO)
     );
+    Espera.clickConReintento(actor, MenuEditarProducto.SELECTOR_PLAN_VEHICULO);
 
-    switch (planVehiculo) {
-      case "Tradicional":
-        actor.attemptsTo(
-            Click.on(MenuEditarProducto.OPCION_TRADICIONAL_PLAN_VEHICULO)
-        );
-        break;
-
-      default:
-        throw new IllegalArgumentException(
-            "Plan vehículo no soportado para producto: " + planVehiculo
-        );
+    // Paso 3: seleccionar la opción real
+    String norm = planVehiculo.toLowerCase()
+        .replace("á","a").replace("é","e").replace("ó","o")
+        .replace("í","i").replace("ú","u").trim();
+    if (norm.equals("tradicional")) {
+      Espera.clickConReintento(actor, MenuEditarProducto.OPCION_TRADICIONAL_PLAN_VEHICULO);
+    } else {
+      throw new IllegalArgumentException(
+          "Plan vehículo no soportado: '" + planVehiculo + "'. Aceptado: 'Tradicional'."
+      );
     }
   }
 
@@ -290,9 +293,7 @@ public class CompletarInformacionAdiccionalProducto implements Task {
   }
 
   private <T extends Actor> void guardarProducto(T actor) {
-    actor.attemptsTo(
-        Click.on(MenuEditarProducto.BTN_GUARDAR)
-    );
+    Espera.clickConReintento(actor, MenuEditarProducto.BTN_GUARDAR);
   }
 
   private <T extends Actor> void validarRegresoPaginaCompletarInformacion(T actor) {
@@ -305,7 +306,12 @@ public class CompletarInformacionAdiccionalProducto implements Task {
   private <T extends Actor> void marcarContinuarSolicitEnCurso(T actor) {
     Espera.unSegundo();
     actor.attemptsTo(
-        Click.on(PaginaCompletarInformacionSolicitud.Encabezado_SOLICITUD_CURSO),
+        // Usar reintento por posible stale tras guardar el menú editar producto
+        WaitUntil.the(PaginaCompletarInformacionSolicitud.Encabezado_SOLICITUD_CURSO, isVisible())
+            .forNoMoreThan(30).seconds()
+    );
+    Espera.clickConReintento(actor, PaginaCompletarInformacionSolicitud.Encabezado_SOLICITUD_CURSO);
+    actor.attemptsTo(
         WaitUntil.the(PaginaCompletarInformacionSolicitud.RADIOBUTTON_SI_SOLICITUD_CURSO, isVisible())
             .forNoMoreThan(30).seconds(),
         Scroll.to(PaginaCompletarInformacionSolicitud.RADIOBUTTON_SI_SOLICITUD_CURSO),

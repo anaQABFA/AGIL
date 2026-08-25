@@ -28,9 +28,9 @@ public enum DatosSolicitante {
   TIPO_CONTRATO("tipoContrato"),
   FECHA_INICIO_ACTIVIDAD("fechaInicioActividad"),
   FECHA_INGRESO_TRABAJO_ACTUAL("fechaIngresoTrabajoActual"),
-  FECHA_INGRESO_TRABAJO_ANTERIOR("fechaingresoTrabajoAnterior"),
-  FECHA_FINALIZACION_TRABAJO_ANTERIOR("FechaFinalizacionTrabajoAnterior"),
-  EMPLEADOR_ANTERIOR("EmpleadorAnterior"),
+  FECHA_INGRESO_TRABAJO_ANTERIOR("fechaingresoTrabajoAnterior"),          // i minúscula — igual al Excel
+  FECHA_FINALIZACION_TRABAJO_ANTERIOR("FechaFinalizacionTrabajoAnterior"), // F mayúscula — igual al Excel
+  EMPLEADOR_ANTERIOR("EmpleadorAnterior"),                                 // E mayúscula — igual al Excel
   TIPO_PROFESION("tipoProfesion"),
   TIPO_OCUPACION("tipoOcupacion"),
   TIPO_CIIU("tipoCiiu"),
@@ -44,7 +44,7 @@ public enum DatosSolicitante {
   ESTRACTO_VIVIENDA("estractoVivienda"),
   CIUDAD_DONDE_TRABAJA("ciudadDondeTrabaja"),
   TELEFONO_OFICINA("telefonoOficina"),
-  TIPO_CONTRIBUYENTE("tipo_contribuyente"),
+  TIPO_CONTRIBUYENTE("tipo_contribuyente"),  // con guión bajo — igual al Excel
   TIPO_REFERENCIA("tipoReferencia"),
   NOMBRE_REFERENCIA("nombreReferencia"),
   RELACION_FILIAL("relacionFilial"),
@@ -56,38 +56,34 @@ public enum DatosSolicitante {
   private static final Map<DatosSolicitante, String> VALORES;
 
   static {
-    // Nombre de la hoja = nombre del enum
     String nombreHoja = DatosSolicitante.class.getSimpleName();
+    Map<String, String> datosCrudos;
+    try {
+      datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
+    } catch (Exception e) {
+      throw new ExceptionInInitializerError(
+          "Error al cargar la hoja '" + nombreHoja + "' del Excel: " + e.getMessage()
+      );
+    }
 
-    // Leemos la hoja del Excel y obtenemos <variable, valor>
-    Map<String, String> datosCrudos = LeerDatosExcel.leerHoja(nombreHoja);
-
-    Map<DatosSolicitante, String> temporal =
-        new EnumMap<>(DatosSolicitante.class);
-
+    Map<DatosSolicitante, String> temporal = new EnumMap<>(DatosSolicitante.class);
     for (DatosSolicitante dato : values()) {
       String valor = datosCrudos.get(dato.clave);
       if (valor == null) {
-        throw new IllegalStateException(
-            "No se encontró valor para la clave '" + dato.clave +
-                "' en la hoja '" + nombreHoja + "' del archivo Excel"
+        throw new ExceptionInInitializerError(
+            "No se encontró la clave '" + dato.clave
+                + "' en la hoja '" + nombreHoja + "'. "
+                + "Claves disponibles en el Excel: " + datosCrudos.keySet()
         );
       }
       temporal.put(dato, valor);
     }
-
     VALORES = Collections.unmodifiableMap(temporal);
   }
 
-  DatosSolicitante(String clave) {
-    this.clave = clave;
-  }
+  DatosSolicitante(String clave) { this.clave = clave; }
 
-  public String getClave() {
-    return clave;
-  }
+  public String getClave() { return clave; }
 
-  public String valor() {
-    return VALORES.get(this);
-  }
+  public String valor() { return VALORES.get(this); }
 }

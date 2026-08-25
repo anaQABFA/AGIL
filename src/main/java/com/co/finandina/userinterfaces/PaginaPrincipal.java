@@ -5,13 +5,20 @@ import org.openqa.selenium.By;
 
 public class PaginaPrincipal {
 
+  // ID original: ui-bizagi-wp-app-menu-logo-client
+  // Fallback: barra de menú con "Bandeja de entrada" (siempre visible tras login)
   public static final Target LOGO_FINANDINA = Target.the(
           "Logo del banco finandina en la pagina principal")
-      .located(By.id("ui-bizagi-wp-app-menu-logo-client"));
+      .locatedBy(
+          "//*[@id='ui-bizagi-wp-app-menu-logo-client']"
+          + " | //*[@id='ui-bizagi-wp-app-menu-logo']"
+          + " | //*[contains(@class,'bz-logo') or contains(@class,'logo-client')]"
+          + " | //*[@id='menuListAdmin']"
+      );
 
   public static final Target TXT_BUSCAR = Target.the(
       "Campo de texto donde se ingresa el numero de solicitu para buscar")
-      .locatedBy("//*[@id = 'menuQuery']");
+      .locatedBy("//*[@id='menuQuery']");
   public static final Target BTN_BANDEJA_ENTRADA = Target.the("Boton para seleccionar opcion Bandeja de entrada")
       .locatedBy("//*[contains(text(), 'Bandeja')]");
   public static final Target MENU_NUEVO_CASO = Target.the("Menu para seleccionar opcion nuevo caso")

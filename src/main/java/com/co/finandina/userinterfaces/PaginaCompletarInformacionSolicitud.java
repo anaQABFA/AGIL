@@ -4,9 +4,12 @@ import net.serenitybdd.screenplay.targets.Target;
 
 public class PaginaCompletarInformacionSolicitud {
 
+  // Confirmado en DOM real: es un <a href="javascript:;"> con texto exacto
   public static final Target ENCABEZADO_INFORMACION_BASICA = Target.the(
           "Encabezado de informacion basica que muestra que estas en la pagina de completar informacion solicitante")
-      .locatedBy("//a[contains(text(), 'sica de la solicitud')]");
+      .locatedBy("//a[contains(normalize-space(), 'Informaci') and contains(normalize-space(), 'sica de la solicitud')]"
+          + " | //a[normalize-space()='Información básica de la solicitud']"
+          + " | //a[contains(@href,'javascript') and contains(normalize-space(),'sica de la solicitud')]");
   public static final Target FILA_INFORMACION_SOLICITANTE = Target.the(
           "Fila que selecciona la informacion del solicitante")
       .locatedBy("//div[@id = 'Solicitud_Participantes']//*[@data-bizagi-component  = 'rows']");
